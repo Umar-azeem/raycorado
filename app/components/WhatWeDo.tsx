@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Layers, LineChart, WandSparkles } from "lucide-react";
-import React from "react";
 
 const items = [
   {

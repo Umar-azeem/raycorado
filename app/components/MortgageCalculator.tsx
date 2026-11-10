@@ -148,11 +148,11 @@ export default function MortgageCalculator() {
             <span className="inline-block text-[11.5px] tracking-[0.14em] uppercase font-semibold text-[#085e6b] bg-[#e3f3f4] px-2.5 py-1 rounded-full mb-3">
               Quick estimate
             </span>
-            <h3 className="font-serif font-medium text-[27px] leading-tight text-[#6507E9]">
+            <h3 className="font-serif font-medium text-[27px] leading-tight text-[#013BB6]">
               See your monthly picture.
             </h3>
           </div>
-          <div className="w-11 h-11 rounded-xl bg-[#6507E9] text-white flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#013BB6ee] text-white flex items-center justify-center shrink-0">
             <BarChart3 size={22} />
           </div>
         </div>
@@ -162,10 +162,10 @@ export default function MortgageCalculator() {
           equity build over time.
         </p>
 
-        <label className="block text-[13px] font-semibold text-[#5800d3] mb-4.5">
+        <label className="block text-[13px] font-semibold text-[#013BB6] mb-4.5">
           <div className="flex justify-between mb-2.5">
             <span>Home price</span>
-            <output className="font-mono font-semibold text-[#5800d3]">{fmt(price)}</output>
+            <output className="font-mono font-semibold text-[#013BB6]">{fmt(price)}</output>
           </div>
           <input
             type="range"
@@ -178,10 +178,10 @@ export default function MortgageCalculator() {
           />
         </label>
 
-        <label className="block text-[13px] font-semibold text-[#5800d3] mb-5">
+        <label className="block text-[13px] font-semibold text-[#013BB6] mb-5">
           <div className="flex justify-between mb-2.5">
             <span>Down payment</span>
-            <output className="font-mono font-semibold text-[#6507E9]">{fmt(clampedDown)}</output>
+            <output className="font-mono font-semibold text-[#013BB6]">{fmt(clampedDown)}</output>
           </div>
           <input
             type="range"
@@ -195,7 +195,7 @@ export default function MortgageCalculator() {
         </label>
 
         <div className="grid grid-cols-2 gap-4 mb-1.5">
-          <label className="block text-[13px] font-semibold text-[#5800d3]">
+          <label className="block text-[13px] font-semibold text-[#013BB6]">
             Interest rate
             <input
               type="number"
@@ -205,7 +205,7 @@ export default function MortgageCalculator() {
               className="w-full mt-2 px-3 py-2.5 rounded-[10px] border border-[#e2e7f1] bg-[#f5f7fb] font-mono text-sm text-[#14213d] focus:outline-none focus:ring-2 focus:ring-[#0b7c8c] focus:bg-white"
             />
           </label>
-          <label className="block text-[13px] font-semibold text-[#5800d3]">
+          <label className="block text-[13px] font-semibold text-[#013BB6]">
             Loan term
             <select
               value={years}
@@ -247,7 +247,7 @@ export default function MortgageCalculator() {
       </div>
 
       {/* ---- right: results ---- */}
-      <div className="p-9 md:p-10 bg-gradient-to-b from-[#5900d6] to-[#a05ffa] text-white flex flex-col">
+      <div className="p-9 md:p-10 bg-gradient-to-b from-[#013BB6] to-[#5c85df] text-white flex flex-col">
         <span className="inline-block w-fit text-[11.5px] tracking-[0.14em] uppercase font-semibold text-[#bfe6ea] bg-white/10 px-2.5 py-1 rounded-full mb-1.5">
           Estimated monthly payment
         </span>
@@ -307,11 +307,11 @@ export default function MortgageCalculator() {
 
         <a
           href="#contact"
-          className="mt-auto flex items-center justify-center gap-2 bg-[#5800d3] hover:bg-[#6809ec] transition-colors text-white font-semibold text-[14.5px] px-4.5 py-3.5 rounded-xl"
+          className="mt-auto flex items-center justify-center gap-2 bg-[#013BB6] hover:bg-[#2160e7] transition-colors text-white font-semibold text-[14.5px] px-4.5 py-3.5 rounded-xl"
         >
           Get a personalized quote <ArrowRight size={17} />
         </a>
-        <small className="block text-center text-[#7684a3] text-[11px] leading-relaxed mt-3.5">
+        <small className="block text-center text-white text-[11px] leading-relaxed mt-3.5">
           Estimates are for illustration only and do not include property taxes, homeowners insurance, or HOA fees.
         </small>
       </div>

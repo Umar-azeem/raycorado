@@ -35,8 +35,8 @@ export function Navbar() {
           >
             <div className="h-14 w-42 md:h-24 md:w-72 overflow-hidden rounded-md">
               <Image
-                src="/img/AML.png"
-                alt="Advanced Mortgage LLC A3D"
+                src="/img/logo.png"
+                alt="Ray Corado    A3D"
                 width={160}
                 height={160}
                 className="h-full w-full object-cover"

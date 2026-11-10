@@ -36,8 +36,8 @@ export function Hero() {
 
               <div className="relative  h-40 w-80 overflow-hidden rounded-full border-4 border-primary/20 shadow-xl shadow-primary/25 transition-transform duration-500 ease-out group-hover:scale-105">
                 <Image
-                  src="/img/fi.png"
-                  alt="Charles M. Bucklin"
+                  src="/img/ray.png"
+                  alt="Ray Corado"
                   fill
                   sizes="240px"
                   className="object-cover  transition-transform duration-500 ease-out group-hover:scale-110"
@@ -46,17 +46,15 @@ export function Hero() {
             </div>
           </div>
           <span className="absolute right-8 top-8 font-mono text-[10px] uppercase tracking-widest text-white text-muted-foreground">
-            Charles M. Bucklin
+            Ray Corado
           </span>
         </div>
 
         <h1 className="max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
-          Your trusted partner in <span className="text-primary">home financing.</span>
+          Your trusted partner in{" "}
+          <span className="text-primary">home financing.</span>
         </h1>
-        <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-muted-foreground">
-          We understand that buying a home in today's dynamic market can feel overwhelming.
-          At Advanced Mortgage LLC, we're here to guide you through every step of the journey.
-        </p>
+
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href="/contact">Apply Now</Button>
           <Button href="/loan-programs" variant="outline">
@@ -66,7 +64,7 @@ export function Hero() {
 
         <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary">
           <Sparkles className="size-4" />
-          Advanced Mortgage LLC
+          Ray Corado
         </div>
       </div>
 
@@ -80,16 +78,22 @@ export function Hero() {
 
       <div className="mt-4 border-t border-border p-16 pt-4 text-sm leading-relaxed text-muted-foreground">
         <p>
-          Charles M. Bucklin was born in Washington DC, raised in Rockville, MD, and has been a member of the
-          Sarasota community since 2020. As an active member in his community, he loves to help people with
-          their financial goals. Being President of Advanced Mortgage LLC has placed him in the position of doing
-          just that.
+          Charles M. Bucklin was born in Washington DC, raised in Rockville, MD,
+          and has been a member of the Sarasota community since 2020. As an
+          active member in his community, he loves to help people with their
+          financial goals. Being President of Ray Corado has placed him in the
+          position of doing just that.
         </p>
         <p className="mt-2">
-          Starting in the mortgage business in 2005 has made Mr. Bucklin extremely knowledgeable in all areas
-          and programs in the mortgage business. Since opening Advanced Mortgage LLC, Mr. Bucklin has earned
-          many awards and is now licensed in <span className="font-medium text-primary">PA, CO, DC, FL, MD, VA, and WV</span>.
-          Mr. Bucklin enjoys spending time with his family, travelling, and being outdoors.
+          Starting in the mortgage business in 2005 has made Mr. Bucklin
+          extremely knowledgeable in all areas and programs in the mortgage
+          business. Since opening Ray Corado , Mr. Bucklin has earned many
+          awards and is now licensed in{" "}
+          <span className="font-medium text-primary">
+            PA, CO, DC, FL, MD, VA, and WV
+          </span>
+          . Mr. Bucklin enjoys spending time with his family, travelling, and
+          being outdoors.
         </p>
       </div>
     </section>

@@ -1,373 +1,277 @@
+// app/data/loanPrograms.ts
+
 export type LoanProgram = {
   slug: string;
   title: string;
-  shortTitle: string;
-  description: string;
-  icon: string;
-  accent: string;
-  overview: string;
+  accent: string;       // small uppercase kicker
+  icon: "Home" | "Shield" | "Landmark" | "Building2" | "RefreshCw" | "FileText" | "Activity" | "Map";
+  description: string;  // short, for cards
+  overview: string;     // long, for detail page
   benefits: string[];
   idealFor: string[];
-  faqs: { question: string; answer: string }[];
 };
 
 export const loanPrograms: LoanProgram[] = [
   {
+    slug: "conventional-loans",
+    title: "Conventional Loans",
+    accent: "Freddie Mac · Fannie Mae",
+    icon: "Home",
+    description:
+      "Flexible fixed and adjustable conventional loans backed by Freddie Mac and Fannie Mae — ideal for buyers with solid credit and steady income.",
+    overview:
+      "Conventional loans are not government-insured, which often means more flexibility and competitive pricing. We compare Freddie Mac and Fannie Mae products side by side so you get the lowest rate your profile qualifies for — with terms designed around your goals.",
+    benefits: [
+      "Backed by Freddie Mac and Fannie Mae",
+      "Fixed-rate and ARM options available",
+      "Competitive rates for strong credit profiles",
+      "No prepayment penalty — pay once or multiple times a month",
+      "Quick turnaround — we make our closing deadlines",
+    ],
+    idealFor: [
+      "First-time homebuyers with steady income",
+      "Buyers putting 3–20% down",
+      "Homeowners looking to refinance at a lower rate",
+      "Borrowers who want predictable fixed payments",
+    ],
+  },
+  {
     slug: "fha-loans",
     title: "FHA Loans",
-    shortTitle: "FHA",
-    icon: "Home",
-    accent: "A flexible path to homeownership",
+    accent: "Government-backed",
+    icon: "Shield",
     description:
-      "FHA loans are mortgages insured by the Federal Housing Administration and designed to make buying more accessible.",
+      "Government-insured FHA loans with lower down payments and more forgiving credit requirements — a strong path to your first home.",
     overview:
-      "FHA financing can be a practical option for first-time buyers and borrowers who want flexible qualification guidelines. We help you understand the full payment, upfront costs, and long-term strategy before you choose.",
+      "FHA loans are insured by the Federal Housing Administration, which lets lenders offer more accessible terms. They're a great fit if you're buying your first home, rebuilding credit, or working with a smaller down payment.",
     benefits: [
-      "Down payments as low as 3.5% for qualifying borrowers",
-      "Flexible credit and debt-to-income guidelines",
-      "Gift funds may be allowed for eligible costs",
-      "Can be used for a primary residence",
+      "Lower down payment requirements",
+      "More flexible credit guidelines",
+      "Government-insured for added lender confidence",
+      "Available for purchase and refinance",
+      "Guidance for first-time homebuyers",
     ],
     idealFor: [
       "First-time homebuyers",
-      "Buyers with limited down payment savings",
       "Borrowers rebuilding credit",
-    ],
-    faqs: [
-      {
-        question: "Is FHA only for first-time buyers?",
-        answer:
-          "No. FHA loans are available to repeat buyers as long as the home and borrower meet program requirements.",
-      },
-      {
-        question: "What is mortgage insurance?",
-        answer:
-          "FHA loans include mortgage insurance premiums. We will review the upfront and monthly costs with your estimate.",
-      },
+      "Buyers with limited savings for a down payment",
+      "Families upgrading to a larger home",
     ],
   },
   {
     slug: "va-home-loans",
     title: "VA Home Loans",
-    shortTitle: "VA",
-    icon: "Shield",
-    accent: "A benefit earned through service",
-    description:
-      "VA loan options for veterans, service members, and their surviving spouses.",
-    overview:
-      "VA financing offers eligible veterans and service members a powerful way to purchase or refinance a home. Our team can help you understand eligibility, entitlement, and the details that make this benefit work for you.",
-    benefits: [
-      "Often no down payment required",
-      "No monthly private mortgage insurance",
-      "Competitive rates for eligible borrowers",
-      "Purchase and refinance options",
-    ],
-    idealFor: [
-      "Veterans",
-      "Active-duty service members",
-      "Eligible surviving spouses",
-    ],
-    faqs: [
-      {
-        question: "Do I need a VA Certificate of Eligibility?",
-        answer:
-          "A Certificate of Eligibility helps confirm your benefit. We can guide you through obtaining and reviewing it.",
-      },
-      {
-        question: "Can I use VA financing more than once?",
-        answer:
-          "In many cases, yes. Your remaining entitlement and the property must meet program guidelines.",
-      },
-    ],
-  },
-  {
-    slug: "dpa-loans",
-    title: "DPA Loans",
-    shortTitle: "DPA",
+    accent: "For those who served",
     icon: "Landmark",
-    accent: "Down payment assistance",
     description:
-      "A down payment assistance loan may help cover a portion of the funds needed to buy a home.",
+      "VA loans for veterans, active-duty service members, and eligible families — often with zero down payment and no monthly mortgage insurance.",
     overview:
-      "Down payment assistance programs vary by location, income, occupancy, and loan type. We help you explore available options and understand whether assistance is a grant, deferred loan, or repayable second mortgage.",
+      "VA loans honor your service with some of the most favorable terms available. We walk you through eligibility, entitlement, and the Certificate of Eligibility so you can move forward with confidence.",
     benefits: [
-      "Potential help with down payment or closing costs",
-      "Programs for first-time and repeat buyers",
-      "May pair with FHA, conventional, or other financing",
-      "Guidance through program requirements",
+      "Zero down payment for eligible borrowers",
+      "No monthly mortgage insurance premium",
+      "Competitive interest rates",
+      "Reusable entitlement for future purchases",
+      "Expert help with your Certificate of Eligibility",
     ],
     idealFor: [
-      "Buyers with limited cash reserves",
-      "Qualified first-time buyers",
-      "Households meeting local income limits",
-    ],
-    faqs: [
-      {
-        question: "Is down payment assistance free money?",
-        answer:
-          "Some programs are grants while others are loans with specific repayment terms. We explain the difference before you proceed.",
-      },
+      "Veterans and active-duty service members",
+      "Surviving spouses of eligible service members",
+      "National Guard and Reserve members",
+      "Buyers who want to preserve cash reserves",
     ],
   },
   {
     slug: "jumbo-loans",
     title: "Jumbo Loans",
-    shortTitle: "Jumbo",
+    accent: "Above conforming limits",
     icon: "Building2",
-    accent: "Financing for high-value homes",
     description:
-      "Financing solutions for properties above conventional loan limits.",
+      "Financing for higher-value homes above conforming loan limits — with fixed and ARM options tailored to your financial picture.",
     overview:
-      "Jumbo loans are designed for larger loan amounts and often require a more detailed review of income, assets, credit, and reserves. We compare options across our lender network to create a structure that fits.",
+      "When the home you want exceeds conforming loan limits, a jumbo loan keeps your plans on track. We structure jumbo financing around your income, assets, and long-term goals so you can close with confidence.",
     benefits: [
-      "Higher loan amounts than conforming limits",
-      "Options for primary homes and second homes",
-      "Competitive structures for strong financial profiles",
-      "Personalized asset and income review",
+      "Financing above conforming loan limits",
+      "Fixed and adjustable-rate options",
+      "Competitive pricing for qualified borrowers",
+      "Purchase and refinance available",
+      "Personalized underwriting guidance",
     ],
     idealFor: [
-      "High-value home buyers",
-      "Borrowers with strong assets and reserves",
-      "Move-up buyers",
-    ],
-    faqs: [
-      {
-        question: "How much do I need for a jumbo down payment?",
-        answer:
-          "Requirements vary by loan amount, property, and profile. We will model the options with you.",
-      },
+      "Buyers of higher-value homes",
+      "Real estate investors growing a portfolio",
+      "Homeowners refinancing a luxury property",
+      "Borrowers with strong assets and income",
     ],
   },
   {
-    slug: "refinance",
-    title: "Refinance",
-    shortTitle: "Refinance",
-    icon: "RefreshCw",
-    accent: "Make your mortgage work harder",
+    slug: "fixed-rate-frm-loans",
+    title: "Fixed-Rate Mortgages (FRM)",
+    accent: "Predictable payments",
+    icon: "Home",
     description:
-      "Refinance or cash-out refinance loans can be beneficial for clients looking to change their terms or access equity.",
+      "Lock in your rate for the life of the loan with a conventional fixed-rate mortgage — predictable payments, no surprises.",
     overview:
-      "Refinancing can help you change your rate, payment, term, or use home equity for a planned purpose. The right answer depends on costs, timing, break-even, and your broader financial goals.",
+      "A fixed-rate mortgage keeps your principal and interest payment the same for the entire term. It's the simplest way to plan a budget around homeownership, and it pairs well with our no-prepayment-penalty policy.",
     benefits: [
-      "Potentially lower monthly payment",
-      "Change from an adjustable to fixed rate",
-      "Shorten or extend the loan term",
-      "Access equity through cash-out refinance",
+      "Rate locked for the life of the loan",
+      "Predictable monthly principal and interest",
+      "No prepayment penalty",
+      "Available in 15-, 20-, and 30-year terms",
+      "Ideal for long-term owners",
     ],
     idealFor: [
-      "Homeowners seeking a lower payment",
-      "Borrowers changing loan terms",
-      "Owners planning a responsible equity strategy",
-    ],
-    faqs: [
-      {
-        question: "When does refinancing make sense?",
-        answer:
-          "It depends on your savings, closing costs, how long you plan to stay, and the goals for your home equity.",
-      },
-    ],
-  },
-  {
-    slug: "non-qm-loans",
-    title: "Non-QM Loans",
-    shortTitle: "Non-QM",
-    icon: "FileText",
-    accent: "Alternative income solutions",
-    description:
-      "A Non-QM loan, or Non-Qualified Mortgage loan, is a type of mortgage designed for non-traditional income profiles.",
-    overview:
-      "Non-QM programs can help self-employed borrowers, investors, and clients whose income does not fit conventional documentation. These loans require careful review because rates, reserves, and terms can differ.",
-    benefits: [
-      "Alternative documentation options",
-      "Solutions for self-employed borrowers",
-      "Bank statement and asset-based possibilities",
-      "Flexible structures for unique profiles",
-    ],
-    idealFor: [
-      "Business owners",
-      "Real estate investors",
-      "Borrowers with complex income",
-    ],
-    faqs: [
-      {
-        question: "Are Non-QM loans riskier?",
-        answer:
-          "Every loan should be evaluated carefully. We explain the rate, payment, reserves, and terms so you can make an informed choice.",
-      },
-    ],
-  },
-  {
-    slug: "rehab-loans",
-    title: "Rehab Loans",
-    shortTitle: "Rehab",
-    icon: "Activity",
-    accent: "Turn potential into a place to live",
-    description:
-      "A rehab loan can finance the purchase and renovation of a home in one coordinated plan.",
-    overview:
-      "Renovation financing helps buyers or homeowners fund improvements that create a safer, more comfortable, or more valuable home. We coordinate the financing conversation with your project scope and budget.",
-    benefits: [
-      "Purchase and renovation in one loan",
-      "Potential financing for eligible repairs",
-      "One structured project budget",
-      "Guidance on documentation and contractor plans",
-    ],
-    idealFor: [
-      "Buyers considering fixer-uppers",
-      "Homeowners planning major improvements",
-      "Clients seeking one coordinated financing plan",
-    ],
-    faqs: [
-      {
-        question: "What improvements qualify?",
-        answer:
-          "Eligible improvements depend on the program and property. We review your project scope before recommending an option.",
-      },
-    ],
-  },
-  {
-    slug: "usda-loans",
-    title: "USDA Loans",
-    shortTitle: "USDA",
-    icon: "Map",
-    accent: "A rural path with real possibility",
-    description:
-      "USDA loans are designed to help low- and moderate-income buyers purchase homes in eligible rural and suburban areas.",
-    overview:
-      "USDA financing may offer eligible buyers a low- or no-down-payment path. Property location, household income, occupancy, and other requirements all matter, so we check the full picture with you.",
-    benefits: [
-      "Potential zero-down financing",
-      "Designed for eligible rural and suburban areas",
-      "Competitive government-backed terms",
-      "May reduce the upfront cash needed",
-    ],
-    idealFor: [
-      "Buyers in eligible areas",
-      "Households meeting income guidelines",
-      "Primary residence buyers",
-    ],
-    faqs: [
-      {
-        question: "Is USDA only for farms?",
-        answer:
-          "No. Eligible areas include many suburban communities. The address must meet USDA geographic requirements.",
-      },
+      "Buyers planning to stay in their home long-term",
+      "Borrowers who value payment stability",
+      "Anyone refinancing out of an ARM",
+      "First-time and repeat buyers alike",
     ],
   },
   {
     slug: "adjustable-rate-arm-loans",
-    title: "Adjustable-Rate (ARM) Loans",
-    shortTitle: "ARM",
+    title: "Adjustable-Rate Mortgages (ARM)",
+    accent: "Fixed & ARM products",
     icon: "Activity",
-    accent: "A rate that can move with the market",
     description:
-      "Start with lower rates that adjust over time according to the loan terms.",
+      "Start with a lower introductory rate and flexible terms — a smart fit if you plan to move, refinance, or invest short-term.",
     overview:
-      "An adjustable-rate mortgage may offer a lower initial rate for a defined period before adjustments begin. We compare the initial payment, adjustment caps, and future scenarios so you understand the tradeoffs.",
+      "ARMs begin with a fixed introductory period and then adjust periodically. They're a useful tool when your plans have a shorter horizon or you expect rates to shift. We'll map out every adjustment so there are no surprises.",
     benefits: [
-      "Lower initial rate may reduce early payments",
-      "Multiple fixed-rate introductory periods",
-      "Useful for certain move or refinance plans",
-      "Scenario planning before you commit",
+      "Lower introductory interest rate",
+      "Custom solutions to fit your needs",
+      "Fixed period before any adjustment",
+      "Strong fit for short-term ownership",
+      "Clear disclosure of adjustment caps",
     ],
     idealFor: [
-      "Buyers planning a shorter ownership period",
-      "Borrowers comfortable with future rate scenarios",
-      "Clients comparing payment strategies",
-    ],
-    faqs: [
-      {
-        question: "Can an ARM payment change?",
-        answer:
-          "Yes. After the initial period, the rate can adjust within contractual limits. We model those scenarios with you.",
-      },
+      "Buyers planning to move within a few years",
+      "Investors seeking lower initial payments",
+      "Borrowers who expect to refinance",
+      "Anyone wanting flexible rate structures",
     ],
   },
-  // {
-  //   slug: "fixed-rate-frm-loans",
-  //   title: "Fixed-Rate (FRM) Loans",
-  //   shortTitle: "Fixed-Rate",
-  //   icon: "TrendingUp",
-  //   accent: "Steady payments, clear planning",
-  //   description:
-  //     "Start with a fixed interest rate and a predictable principal and interest payment over time.",
-  //   overview:
-  //     "Fixed-rate mortgages provide payment stability and a clear payoff schedule. They are a dependable foundation for buyers who value predictability over changing market exposure.",
-  //   benefits: [
-  //     "Rate stays fixed for the life of the loan",
-  //     "Predictable principal and interest payment",
-  //     "Available in multiple term lengths",
-  //     "Simple long-term planning",
-  //   ],
-  //   idealFor: [
-  //     "Long-term homeowners",
-  //     "Buyers who value payment certainty",
-  //     "Clients seeking a straightforward structure",
-  //   ],
-  //   faqs: [
-  //     {
-  //       question: "What fixed-rate terms are available?",
-  //       answer:
-  //         "Common options include 30-, 20-, and 15-year terms, with other possibilities depending on the program.",
-  //     },
-  //   ],
-  // },
+  {
+    slug: "refinance",
+    title: "Refinance Mortgage Loans",
+    accent: "Lower rate · Cash out",
+    icon: "RefreshCw",
+    description:
+      "Refinance to lower your rate, shorten your term, or tap equity for home improvements, debt payoff, and life goals.",
+    overview:
+      "Whether you want a lower rate, a shorter term, or cash out to fund a goal, refinancing can reshape your mortgage. We'll compare your current loan against today's options and show exactly what you'd save.",
+    benefits: [
+      "Lower your interest rate",
+      "Shorten or restructure your term",
+      "Cash-out options for equity needs",
+      "No prepayment penalty",
+      "Streamlined application — online, phone, or email",
+    ],
+    idealFor: [
+      "Homeowners with a higher current rate",
+      "Borrowers wanting to pay off debt",
+      "Families funding home improvements",
+      "Investors repositioning a property",
+    ],
+  },
+  {
+    slug: "home-equity-loans",
+    title: "Home Equity Loans",
+    accent: "Leverage your equity",
+    icon: "Map",
+    description:
+      "Turn the equity you've built into cash for renovations, tuition, travel, a small business, or growing your family.",
+    overview:
+      "Your home is more than a place to live — it's a financial asset. A home equity loan lets you access your equity at a fixed rate so you can fund the goals that matter, from a kitchen remodel to launching a business.",
+    benefits: [
+      "Access the equity you've built",
+      "Fixed-rate, predictable repayment",
+      "No prepayment penalty — pay once or multiple times a month",
+      "Fund home improvements or life goals",
+      "Secure process with internal checkpoints",
+    ],
+    idealFor: [
+      "Homeowners planning renovations",
+      "Families funding college or study abroad",
+      "Aspiring small business owners",
+      "Anyone consolidating higher-interest debt",
+    ],
+  },
+  {
+    slug: "rehab-loans",
+    title: "Rehab Mortgage Loans",
+    accent: "Buy · Fix · Live",
+    icon: "FileText",
+    description:
+      "Finance the purchase and the renovation in a single loan — perfect for fixer-uppers and homes that need a personal touch.",
+    overview:
+      "A rehab loan bundles your purchase price and renovation budget into one mortgage, so you can buy the home you want and shape it into the home you love — without juggling a second loan.",
+    benefits: [
+      "One loan for purchase and repairs",
+      "Add a pool, remodel a kitchen, add a bathroom",
+      "Financing based on post-renovation value",
+      "Fewer closings, less paperwork",
+      "Expert guidance from application to closing",
+    ],
+    idealFor: [
+      "Buyers of fixer-upper homes",
+      "Investors adding value before renting or selling",
+      "Homeowners planning a major remodel",
+      "Families customizing a home to fit their life",
+    ],
+  },
 ];
 
-export const getLoanProgram = (slug: string) =>
-  loanPrograms.find((program) => program.slug === slug);
-export const loanSlugs = loanPrograms.map((program) => ({
-  slug: program.slug,
-}));
-export const iconNames = [
-  "Home",
-  "Shield",
-  "Landmark",
-  "Building2",
-  "RefreshCw",
-  "FileText",
-  "Activity",
-  "Map",
-  "TrendingUp",
-];
+export const loanSlugs = loanPrograms.map((p) => ({ slug: p.slug }));
 
-export const getIcon = (name: string) => name;
+export function getLoanProgram(slug: string) {
+  return loanPrograms.find((p) => p.slug === slug);
+}
 
-export default loanPrograms;
-
-export type LoanProgramStep = {
-  step: number;
-  title: string;
-  description: string;
-};
-export type LoanProgramTestimonial = { name: string; text: string };
-
-export function programSteps(program: LoanProgram): LoanProgramStep[] {
+// Three-step process — the site's purchase process, condensed per program
+export function programSteps(program: LoanProgram) {
   return [
     {
       step: 1,
-      title: "Start with your goals",
-      description: `Tell us what you want from ${program.shortTitle} financing.`,
+      title: "Talk with Ray",
+      description:
+        "A free consultation to understand your goals, budget, and timeline — online, over the phone, or by email.",
     },
     {
       step: 2,
-      title: "Compare your options",
+      title: "Get your PreQual",
       description:
-        "We review your profile and explain the tradeoffs in plain language.",
+        `We help you determine what you can afford and match you to the right ${program.title.toLowerCase()} option.`,
     },
     {
       step: 3,
-      title: "Move forward with confidence",
+      title: "Close with confidence",
       description:
-        "We guide the application, documentation, and closing milestones.",
+        "We make our closing deadlines and walk you through every detail — from application to keys in hand.",
     },
   ];
 }
-export function programTestimonial(
-  program: LoanProgram,
-): LoanProgramTestimonial {
-  return {
-    name: "A Cornerstone client",
-    text: `The ${program.shortTitle} conversation was clear, personal, and much easier than we expected.`,
-  };
+
+// A real testimonial pulled from raycorado.com, varied per program
+const testimonials = [
+  {
+    name: "Lauren R. Law — Business Woman",
+    text:
+      "Mr. Corado and his team I worked with on my Refinance were very helpful and knowledgeable if I had any questions. They made the experience smooth with as little stress as possible.",
+  },
+  {
+    name: "Ruben S. Salomon Lopez — Delivery Driver",
+    text:
+      "Everything was very professional. Thank you Mr. Corado!",
+  },
+  {
+    name: "Maureen Ringenoldus — IT Programmer",
+    text:
+      "I want to personally thank you and others who worked to facilitate our refinance closing. You stayed on top of every detail.",
+  },
+];
+
+export function programTestimonial(program: LoanProgram) {
+  // Deterministic mapping so each program consistently shows one testimonial
+  const index = loanPrograms.findIndex((p) => p.slug === program.slug);
+  return testimonials[index % testimonials.length];
 }

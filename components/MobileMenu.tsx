@@ -42,8 +42,8 @@ export function MobileMenu({
           >
             <div className="h-12 w-32 md:h-24 md:w-32 overflow-hidden rounded-md">
               <Image
-                src="/img/AML.png"
-                alt="Advanced Mortgage LLC A3D"
+                src="/img/logo.png"
+                alt="Ray Corado    A3D"
                 width={160}
                 height={160}
                 className="h-full w-full object-cover"

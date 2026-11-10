@@ -11,7 +11,31 @@
   --radius-lg: var(--radius); --radius-xl: calc(var(--radius) * 1.5); --radius-2xl: calc(var(--radius) * 2); --radius-full: 9999px;
 }
 
-:root { color-scheme: light; --background: #F0EFF1; --foreground: #010101; --card: #FFFFFF; --card-foreground: #010101; --primary: var(--primary-color, #6507E9); --primary-foreground: #FFFFFF; --muted: #E4E3E6; --muted-foreground: #5C5B60; --border: color-mix(in oklab, #010101 10%, transparent); --input: color-mix(in oklab, #010101 14%, transparent); --ring: var(--primary); --radius: 0.8rem; }
+:root {
+  color-scheme: light;
+  --primary-color: #013BB6;
+  --background: #F0EFF1;
+  --foreground: #010101;
+  --card: #FFFFFF;
+  --card-foreground: #010101;
+  --primary: var(--primary-color, #013BB6);
+  --primary-foreground: #FFFFFF;
+  --muted: #E4E3E6;
+  --muted-foreground: #5C5B60;
+  --border: color-mix(in oklab, #010101 10%, transparent);
+  --input: color-mix(in oklab, #010101 14%, transparent);
+  --ring: var(--primary);
+  --radius: 0.8rem;
+}
 
-@layer base { * { @apply border-border; } html { scroll-behavior: smooth; } body { @apply bg-background text-foreground; } ::selection { background: var(--primary); color: var(--primary-foreground); } }
-.grid-pattern { background-image: linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px); background-size: 56px 56px; }
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground; }
+  ::selection { background: var(--primary); color: var(--primary-foreground); }
+}
+
+.grid-pattern {
+  background-image: linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
