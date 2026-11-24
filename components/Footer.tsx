@@ -33,8 +33,8 @@ export function Footer() {
             <Link href="/about" className="">
               About
             </Link>
-            <Link href="/services" className="">
-              Services
+            <Link href="/privacy-policy" className="">
+              Privacy Policy
             </Link>
             <Link href="/loan-programs" className="">
               Loan Programs
@@ -191,7 +191,7 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-border px-5 py-6 text-xs text-[#013BB6] sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <span>© 2026 Northstar Studio. All rights reserved.</span>
+        <span>© 2026 Ray Corado. All rights reserved.</span>
         <span>
           Built for what&apos;s next{" "}
           <ArrowUpRight className="ml-1 inline size-3 text-primary" />

@@ -186,11 +186,11 @@ export default function PrivacyPolicyPage() {
                           Office: +1 (972) 608-3563
                         </a>
                         <a
-                          href="tel:+12149238221"
+                          href="tel:+19726083563"
                           className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
                         >
                           <Phone className="size-4 text-primary" />
-                          Mobile: +1 (214) 923-8221
+                          Mobile: +1 (972) 608-3563
                         </a>
                         <a
                           href="mailto:rcorado@westcapitallending.com"

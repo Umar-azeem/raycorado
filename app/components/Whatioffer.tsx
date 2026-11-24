@@ -45,7 +45,7 @@ const portfolioSlides = [
       "Conventional Loans — Freddie Mac, Fannie Mae",
       "Government Loans — FHA & VA",
       "Lowest Interest — Fixed & ARM products",
-      "Quick turnaround — we make our closing deadlines",
+      "Quick turnaround ",
     ],
     image: "/img/home.jpg",
   },

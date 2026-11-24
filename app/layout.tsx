@@ -7,8 +7,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Northstar Studio — Make your next move matter.",
-    template: "%s — Northstar Studio",
+    default: "Ray Corado — Make your next move matter.",
+    template: "%s — Ray Corado",
   },
   description: siteConfig.description,
   generator: "Next.js",
@@ -23,7 +23,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="">
-      <body 
+      <body
         className="font-sans antialiased p-2"
         style={
           { "--primary-color": siteConfig.themeColor } as React.CSSProperties

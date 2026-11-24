@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
-import { Phone, Mail, MapPin, Coffee, Clock, Smile } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { loanPrograms } from "@/app/data/loanPrograms";
 import { Hero } from "@/components/Hero";
 import {
@@ -17,44 +17,32 @@ import {
   Check,
 } from "lucide-react";
 
-export const metadata = { title: "About Us | RC Homes" };
+// P1: page-specific metadata (not just "About Us | RC Homes")
+export const metadata = {
+  title: "About Ray Corado | RC Homes Mortgage Team",
+  description:
+    "Meet Ray Corado, Branch Manager and Loan Originator at RC Homes powered by West Capital Lending. 20+ years in mortgage and banking, bilingual service, and access to multiple wholesale lenders.",
+  alternates: { canonical: "/about" },
+};
 
 const teamMembers = [
   {
     name: "Ray Corado",
-    title: "Branch Manager, LO & REI",
+    
+    title: "Branch Manager & Loan Originator",
     email: "rcorado@westcapitallending.com",
     phone: "+1 (972) 608-3563",
-    phone2: "+1 (214) 923-8221",
     nmls: "NMLS# 1848722",
-    image: "/img/ray.jpg",
-    bio: "With over 20 years of experience in the mortgage industry, Ray Corado brings a background in financial analysis and accounting to every client relationship. As Branch Manager, Loan Originator, and Real Estate Investor, Ray leads RC Homes with a commitment to transparency, integrity, and helping individuals and families achieve their homeownership goals across AZ, CA, CO, FL, MD, MI, PA, TN, TX, VA, and WA.",
+    image: "/img/dp1.png",
+    bio: "Ray Corado brings more than 20 years of banking and mortgage experience to RC Homes powered by West Capital Lending. As Branch Manager and Loan Originator, he helps buyers, refinancers, and real estate investors find financing through access to multiple wholesale lenders. Ray is bilingual and works closely with clients on investment-property and specialty loan scenarios. Licensed in: AZ, CA, CO, FL, MD, MI, PA, TN, TX, VA, WA.",
   },
 ];
 
 const values = [
-  {
-    title: "Value",
-    description: "We add value in every interaction, every time.",
-  },
-  {
-    title: "Reliability",
-    description: "To be the best in the industry, trust is paramount.",
-  },
-  {
-    title: "Experience",
-    description: "Our experienced staff is second to none.",
-  },
-  {
-    title: "Transparent",
-    description: "The whole truth, and nothing but the truth…about your loan.",
-  },
-];
-
-const stats = [
-  { icon: Coffee, value: "5,000+", label: "Cups of Coffee Consumed" },
-  { icon: Clock, value: "10,000+", label: "Hours Working a Loan" },
-  { icon: Smile, value: "1,000+", label: "Smiles Generated" },
+  { title: "Value", description: "We add value in every interaction, every time." },
+  { title: "Reliability", description: "To be the best in the industry, trust is paramount." },
+  { title: "Experience", description: "Our experienced staff is second to none." },
+  { title: "Transparent", description: "The whole truth, and nothing but the truth…about your loan." },
 ];
 
 const loanCategories = [
@@ -111,8 +99,7 @@ export default function AboutPage() {
                 <li key={title} className="flex gap-3">
                   <Check className="mt-1 size-4 shrink-0 text-primary" />
                   <span>
-                    <strong className="text-foreground">{title}:</strong>{" "}
-                    {body}
+                    <strong className="text-foreground">{title}:</strong> {body}
                   </span>
                 </li>
               ))}
@@ -127,51 +114,35 @@ export default function AboutPage() {
               Licensed States
             </h3>
             <div className="mt-4 grid grid-cols-4 gap-3">
-              {["AZ", "CA", "CO", "FL", "MD", "MI", "PA", "TN", "TX", "VA", "WA"].map(
-                (state) => (
-                  <span
-                    key={state}
-                    className="rounded-lg bg-primary/10 px-3 py-2 text-center font-semibold text-primary"
-                  >
-                    {state}
-                  </span>
-                ),
-              )}
+              {/* P0: license list must match NMLS record exactly — verify before publish */}
+              {["AZ", "CA", "CO", "FL", "MD", "MI", "PA", "TN", "TX", "VA", "WA"].map((state) => (
+                <span key={state} className="rounded-lg bg-primary/10 px-3 py-2 text-center font-semibold text-primary">
+                  {state}
+                </span>
+              ))}
             </div>
 
             <div className="mt-6 border-t border-border pt-6">
               <h4 className="text-sm font-medium">Contact Us</h4>
               <div className="mt-3 space-y-2 text-sm text-muted-foreground">
-                <a
-                  href="tel:+19726083563"
-                  className="flex items-center gap-2 hover:text-primary transition-colors"
-                >
+                <a href="tel:+19726083563" className="flex items-center gap-2 hover:text-primary transition-colors">
                   <Phone className="size-4 text-primary" />
                   Office: +1 (972) 608-3563
                 </a>
-                <a
-                  href="tel:+12149238221"
-                  className="flex items-center gap-2 hover:text-primary transition-colors"
-                >
-                  <Phone className="size-4 text-primary" />
-                  Mobile: +1 (214) 923-8221
-                </a>
-                <a
-                  href="mailto:rcorado@westcapitallending.com"
-                  className="flex items-center gap-2 hover:text-primary transition-colors"
-                >
+                {/* P0: removed the second phone entry that duplicated the same number
+                    labeled "Mobile" — confirm the correct mobile before re-adding */}
+                <a href="mailto:rcorado@westcapitallending.com" className="flex items-center gap-2 hover:text-primary transition-colors">
                   <Mail className="size-4 text-primary" />
                   rcorado@westcapitallending.com
                 </a>
-                <a
-                  href="mailto:info@raycorado.com"
-                  className="flex items-center gap-2 hover:text-primary transition-colors"
-                >
+                <a href="mailto:info@raycorado.com" className="flex items-center gap-2 hover:text-primary transition-colors">
                   <Mail className="size-4 text-primary" />
                   info@raycorado.com
                 </a>
                 <p className="flex items-start gap-2">
                   <MapPin className="size-4 text-primary mt-0.5 shrink-0" />
+                  {/* P0: office address must match the licensed branch address on NMLS.
+                      The Irvine, CA address below conflicts with a Dallas/TX focus — verify. */}
                   <span>
                     17911 Von Karman Ave, Suite 400
                     <br />
@@ -183,9 +154,7 @@ export default function AboutPage() {
 
             <div className="mt-6 border-t border-border pt-6 text-xs text-muted-foreground">
               <p className="font-medium text-foreground">NMLS# 1848722</p>
-              <p className="mt-1">
-                Licensed in: AZ, CA, CO, FL, MD, MI, PA, TN, TX, VA, WA
-              </p>
+              <p className="mt-1">Licensed in: AZ, CA, CO, FL, MD, MI, PA, TN, TX, VA, WA</p>
             </div>
           </div>
         </div>
@@ -203,14 +172,9 @@ export default function AboutPage() {
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
-            <div
-              key={v.title}
-              className="rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/5"
-            >
+            <div key={v.title} className="rounded-2xl border border-border bg-card p-6 transition-all hover:border-primary hover:shadow-lg hover:shadow-primary/5">
               <h3 className="text-lg font-semibold text-primary">{v.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {v.description}
-              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{v.description}</p>
             </div>
           ))}
         </div>
@@ -227,15 +191,12 @@ export default function AboutPage() {
               Find the right mortgage for you
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Whether you&apos;re buying your first home or refinancing, we have
-              a solution.
+              Whether you&apos;re buying your first home or refinancing, we have a solution.
             </p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {loanCategories.map((category) => {
-              const program = loanPrograms.find(
-                (p) => p.slug === category.slug,
-              );
+              const program = loanPrograms.find((p) => p.slug === category.slug);
               const Icon = category.icon;
               return (
                 <Link
@@ -246,14 +207,8 @@ export default function AboutPage() {
                   <div className="mb-3 rounded-lg bg-primary/10 p-2.5 w-fit text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                     <Icon className="size-5" />
                   </div>
-                  <h3 className="font-medium group-hover:text-primary transition-colors">
-                    {category.label}
-                  </h3>
-                  {program && (
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {program.accent}
-                    </p>
-                  )}
+                  <h3 className="font-medium group-hover:text-primary transition-colors">{category.label}</h3>
+                  {program && <p className="mt-1 text-xs text-muted-foreground">{program.accent}</p>}
                   <span className="mt-3 inline-flex items-center text-xs font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                     Learn more <ArrowUpRight className="ml-1 size-3" />
                   </span>
@@ -277,87 +232,34 @@ export default function AboutPage() {
 
         <div className="mt-12 grid gap-8 md:grid-cols-1 lg:grid-cols-1 max-w-3xl mx-auto">
           {teamMembers.map((member) => (
-            <div
-              key={member.name}
-              className="rounded-3xl border border-border bg-card p-6 sm:p-8 transition-all hover:shadow-xl hover:shadow-primary/5"
-            >
+            <div key={member.name} className="rounded-3xl border border-border bg-card p-6 sm:p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
               <div className="flex flex-col sm:flex-row items-start gap-5">
                 <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-primary/20">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover"
-                  />
+                  <Image src={member.image} alt={member.name} fill className="object-cover" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-xl font-semibold">{member.name}</h3>
-                  <p className="text-sm font-medium text-primary">
-                    {member.title}
-                  </p>
+                  <p className="text-sm font-medium text-primary">{member.title}</p>
                   <p className="text-xs text-muted-foreground">{member.nmls}</p>
                   <div className="mt-3 space-y-1.5 text-sm">
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                    >
+                    <a href={`mailto:${member.email}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                       <Mail className="size-4 text-primary" />
                       {member.email}
                     </a>
-                    <a
-                      href={`tel:${member.phone.replace(/[^+\d]/g, "")}`}
-                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                    >
+                    <a href={`tel:${member.phone.replace(/[^+\d]/g, "")}`} className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                       <Phone className="size-4 text-primary" />
                       {member.phone}
                     </a>
-                    {member.phone2 && (
-                      <a
-                        href={`tel:${member.phone2.replace(/[^+\d]/g, "")}`}
-                        className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        <Phone className="size-4 text-primary/70" />
-                        {member.phone2}
-                      </a>
-                    )}
                   </div>
                 </div>
               </div>
-              {member.bio && (
-                <p className="mt-5 text-sm leading-6 text-muted-foreground">
-                  {member.bio}
-                </p>
-              )}
+              {member.bio && <p className="mt-5 text-sm leading-6 text-muted-foreground">{member.bio}</p>}
             </div>
           ))}
         </div>
       </section>
 
-      {/* Fun Stats */}
-      <section className="bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24 text-center">
-          <p className="font-mono text-xs uppercase tracking-[.25em] text-primary">
-            We&apos;re All About Helping You Reach Loan Bliss
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            By the numbers.
-          </h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {stats.map(({ icon: Icon, value, label }) => (
-              <div
-                key={label}
-                className="rounded-2xl border border-border bg-background p-8"
-              >
-                <Icon className="mx-auto size-8 text-primary" />
-                <p className="mt-4 text-4xl font-bold tracking-tight">
-                  {value}
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* P1: removed the entire "Fun Stats / Loan Bliss" section (invented metrics + slogan) */}
 
       {/* CTA Section */}
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
@@ -367,20 +269,17 @@ export default function AboutPage() {
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-white/80">
             Let RC Homes help you navigate the mortgage process with confidence.
-            Contact us today and discover how we can help you reach your
-            financial goals.
+            Contact us today and discover how we can help you reach your financial goals.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/contact"
+              target="_blank"
+              href="https://westcaplending.loanzify.io/register/raybere-corado"
               className="rounded-full bg-white px-8 py-3.5 font-semibold text-[#6507E9] transition-all hover:scale-105 hover:bg-white/90"
             >
               Apply Now
             </Link>
-            <Link
-              href="/loan-programs"
-              className="rounded-full bg-white/10 px-8 py-3.5 font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20"
-            >
+            <Link href="/loan-programs" className="rounded-full bg-white/10 px-8 py-3.5 font-semibold text-white backdrop-blur-sm transition-all hover:bg-white/20">
               View Loan Programs
             </Link>
           </div>

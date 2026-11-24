@@ -125,7 +125,7 @@ export function Navbar() {
             <Link
               target="_blank"
               rel="noopener noreferrer"
-              href="https://1762428.my1003app.com/460665/register"
+              href="https://westcaplending.loanzify.io/register/raybere-corado"
               className="rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground transition hover:brightness-110"
             >
               Apply Now
