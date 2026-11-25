@@ -35,7 +35,7 @@ export function Navbar() {
           >
             <div className="h-14 w-42 md:h-24 md:w-72 overflow-hidden rounded-md">
               <Image
-                src="/img/logo.png"
+                src="/img/3d.png"
                 alt="Ray Corado    A3D"
                 width={160}
                 height={160}

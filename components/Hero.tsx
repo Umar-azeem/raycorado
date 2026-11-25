@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section className="grid-pattern relative overflow-hidden pt-6 lg:pt-10">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:px-8 lg:pb-32">
-        <div className="group relative min-h-[22rem] rounded-[2rem] border border-white bg-[#6507E9] p-5 text-white shadow-2xl shadow-white transition-shadow duration-500 hover:shadow-primary/40 sm:min-h-[28rem]">
+        <div className="group relative min-h-[22rem] rounded-[2rem] border border-white bg-[#033DB7] p-5 text-white shadow-2xl shadow-white transition-shadow duration-500 hover:shadow-primary/40 sm:min-h-[28rem]">
           <div className="absolute inset-5 flex items-center justify-center overflow-hidden rounded-[1.5rem] border-2 border-black">
             <div className="pointer-events-none absolute left-6 top-6 flex size-12 rotate-[-8deg] animate-float items-center justify-center rounded-2xl bg-gradient-to-br from-white/90 to-white/60 text-[#6507E9] shadow-[0_8px_20px_rgba(0,0,0,0.35)]">
               <Home className="size-6" />

@@ -14,7 +14,7 @@ export function Footer() {
           >
             <div className=" h-24 w-72 overflow-hidden rounded-md">
               <Image
-                src="/img/logo.png"
+                src="/img/3d.png"
                 alt="Ray Corado    A3D"
                 width={160}
                 height={160}
@@ -190,12 +190,8 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 border-t border-border px-5 py-6 text-xs text-[#013BB6] sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col justify-center items-center gap-3 border-t border-border px-5 py-6 text-xs text-[#013BB6]  lg:px-8">
         <span>© 2026 Ray Corado. All rights reserved.</span>
-        <span>
-          Built for what&apos;s next{" "}
-          <ArrowUpRight className="ml-1 inline size-3 text-primary" />
-        </span>
       </div>
     </footer>
   );

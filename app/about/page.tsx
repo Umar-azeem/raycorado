@@ -17,7 +17,6 @@ import {
   Check,
 } from "lucide-react";
 
-// P1: page-specific metadata (not just "About Us | RC Homes")
 export const metadata = {
   title: "About Ray Corado | RC Homes Mortgage Team",
   description:
@@ -28,7 +27,6 @@ export const metadata = {
 const teamMembers = [
   {
     name: "Ray Corado",
-    
     title: "Branch Manager & Loan Originator",
     email: "rcorado@westcapitallending.com",
     phone: "+1 (972) 608-3563",
@@ -60,8 +58,6 @@ export default function AboutPage() {
   return (
     <main className="pt-36 overflow-x-hidden">
       <Hero />
-
-      {/* Intro */}
       <section className="mx-auto max-w-7xl px-5 pb-12 lg:px-8 lg:pb-16">
         <p className="font-mono text-xs uppercase tracking-[.25em] text-primary">
           About RC Homes
@@ -114,7 +110,6 @@ export default function AboutPage() {
               Licensed States
             </h3>
             <div className="mt-4 grid grid-cols-4 gap-3">
-              {/* P0: license list must match NMLS record exactly — verify before publish */}
               {["AZ", "CA", "CO", "FL", "MD", "MI", "PA", "TN", "TX", "VA", "WA"].map((state) => (
                 <span key={state} className="rounded-lg bg-primary/10 px-3 py-2 text-center font-semibold text-primary">
                   {state}
@@ -129,8 +124,6 @@ export default function AboutPage() {
                   <Phone className="size-4 text-primary" />
                   Office: +1 (972) 608-3563
                 </a>
-                {/* P0: removed the second phone entry that duplicated the same number
-                    labeled "Mobile" — confirm the correct mobile before re-adding */}
                 <a href="mailto:rcorado@westcapitallending.com" className="flex items-center gap-2 hover:text-primary transition-colors">
                   <Mail className="size-4 text-primary" />
                   rcorado@westcapitallending.com
@@ -141,8 +134,6 @@ export default function AboutPage() {
                 </a>
                 <p className="flex items-start gap-2">
                   <MapPin className="size-4 text-primary mt-0.5 shrink-0" />
-                  {/* P0: office address must match the licensed branch address on NMLS.
-                      The Irvine, CA address below conflicts with a Dallas/TX focus — verify. */}
                   <span>
                     17911 Von Karman Ave, Suite 400
                     <br />
@@ -263,7 +254,7 @@ export default function AboutPage() {
 
       {/* CTA Section */}
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-        <div className="rounded-3xl bg-gradient-to-r from-[#6507E9] to-[#33007a] p-8 sm:p-12 text-center">
+        <div className="rounded-3xl bg-gradient-to-r from-[#033DB7] to-[#033DB7] p-8 sm:p-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Ready to start your journey?
           </h2>
@@ -275,7 +266,7 @@ export default function AboutPage() {
             <Link
               target="_blank"
               href="https://westcaplending.loanzify.io/register/raybere-corado"
-              className="rounded-full bg-white px-8 py-3.5 font-semibold text-[#6507E9] transition-all hover:scale-105 hover:bg-white/90"
+              className="rounded-full bg-white px-8 py-3.5 font-semibold text-[#033DB7] transition-all hover:scale-105 hover:bg-white/90"
             >
               Apply Now
             </Link>
