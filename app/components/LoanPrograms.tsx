@@ -15,13 +15,13 @@ import Link from "next/link";
 
 const loanCategories = [
   {
-    label: "Conventional Fixed Rate Mortgages (FRM)",
-    slug: "fixed-rate-frm-loans",
+    label: "DSCR Loans",
+    slug: "dscr-loans",
     icon: Home,
   },
   {
-    label: "Adjustable Rate Mortgages (ARM)",
-    slug: "adjustable-rate-arm-loans",
+    label: "Bank Statement Loans (BSL)",
+    slug: "/bank-statement-loans",
     icon: TrendingUp,
   },
   {
