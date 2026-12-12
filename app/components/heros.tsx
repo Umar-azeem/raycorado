@@ -107,13 +107,13 @@ function Heros() {
           </div>
 
           {/* Right image */}
-          <div className="relative mx-auto w-full max-w-sm aspect-[3/2] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20 lg:mx-0 lg:ml-auto lg:max-w-md">
+          <div className="relative mx-auto w-full max-w-sm aspect-[3/4] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/20 lg:mx-0 lg:ml-auto lg:max-w-md">
             <Image
-              src="/img/ray.png"
+              src="/img/ra.png"
               alt="Ray Corado, mortgage advisor"
               fill
-              sizes="(max-width: 1024px) 100vw, 28rem"
-              className="object-contain rounded-2xl"
+              sizes="(max-width: 1024px) 120vw, 30rem"
+              className="object-cover rounded-2xl"
             />
           </div>
         </div>
