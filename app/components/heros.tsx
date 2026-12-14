@@ -40,8 +40,7 @@ function Heros() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/img/mb.png"
-          alt=""
-          aria-hidden="true"
+          alt="Mortgage broker and client reviewing home loan options"
           fill
           priority
           className="object-cover"
@@ -49,19 +48,19 @@ function Heros() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#013BB6]/95 via-[#013BB6]/85 to-[#0b4bd6]/70" />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 pt-6 text-white lg:px-8">
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-5 pt-8 text-white lg:px-8">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">
           Ray Corado
         </span>
         <a
           href="tel:+19726083563"
-          className="text-xs font-semibold tracking-wide text-white/90 hover:text-white"
+          className="py-2 text-xs font-semibold tracking-wide text-white/90 hover:text-white"
         >
           Free Consultation · +1 (972) 608-3563
         </a>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-10 lg:px-8 lg:pb-24 lg:pt-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-10 lg:px-8 lg:pb-24 lg:pt-14">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Left: Text */}
           <div className="max-w-xl">
@@ -102,7 +101,7 @@ function Heros() {
 
             <p className="mt-6 text-xs text-white/60">
               All loans subject to credit approval, underwriting, and program
-              availability. Equal Housing Lender.
+              availability. Equal Housing Opportunity.
             </p>
           </div>
 
@@ -122,4 +121,4 @@ function Heros() {
   );
 }
 
-export default Heros;
+export default Heros;

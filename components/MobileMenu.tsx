@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { loanPrograms } from "@/app/data/loanPrograms";
+import { LOGO_ALT, siteConfig } from "@/lib/site";
+
 
 export function MobileMenu({
   open,
@@ -29,32 +31,30 @@ export function MobileMenu({
       <div
         aria-hidden="true"
         onClick={onClose}
-        className={`fixed inset-0 z-40 bg-foreground/30 backdrop-blur-sm transition-opacity md:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-40 bg-foreground/30 backdrop-blur-sm transition-opacity lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <aside
         aria-label="Mobile navigation"
-        className={`fixed inset-y-0 left-0 z-50 flex w-[min(84vw,22rem)] flex-col overflow-y-auto bg-background p-6 shadow-2xl transition-transform duration-300 md:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-[min(84vw,22rem)] flex-col overflow-y-auto bg-background p-6 shadow-2xl transition-transform duration-300 lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between">
           <Link
             href="/"
             className="flex items-center gap-3 text-sm font-bold tracking-widest"
           >
-            <div className="h-12 w-32 md:h-24 md:w-32 overflow-hidden rounded-md">
-              <Image
-                src="/img/logo.png"
-                alt="Ray Corado    A3D"
-                width={160}
-                height={160}
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <Image
+              src="/img/3d.png"
+              alt={LOGO_ALT}
+              width={2172}
+              height={724}
+              className="h-12 w-auto"
+            />
           </Link>
 
           <button
             onClick={onClose}
             aria-label="Close menu"
-            className="rounded-full border border-border p-2"
+            className="flex size-11 items-center justify-center rounded-full border border-border"
           >
             <X className="size-5" />
           </button>
@@ -64,7 +64,7 @@ export function MobileMenu({
           <Link
             href="/"
             onClick={onClose}
-            className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted"
+            className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <Home className="size-5" />
             Home
@@ -73,7 +73,7 @@ export function MobileMenu({
           <Link
             href="/about"
             onClick={onClose}
-            className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted"
+            className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <Info className="size-5" />
             About
@@ -84,7 +84,7 @@ export function MobileMenu({
             <button
               type="button"
               onClick={() => setLoanOpen((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl px-2 py-2 hover:bg-muted"
+              className="flex w-full items-center justify-between rounded-xl px-2 py-3 hover:bg-muted"
             >
               <span className="flex items-center gap-3">
                 <Landmark className="size-5" />
@@ -104,12 +104,12 @@ export function MobileMenu({
             >
               <div className="min-h-0">
                 <div className="ml-4 mt-2 flex flex-col gap-1 border-l border-border pl-4">
-                  {loanPrograms.slice(0, 8).map((program) => (
+                  {loanPrograms.map((program) => (
                     <Link
                       key={program.slug}
                       href={`/loan-programs/${program.slug}`}
                       onClick={onClose}
-                      className="group flex items-center justify-between rounded-lg py-2 text-base font-medium text-muted-foreground hover:text-foreground"
+                      className="group flex items-center justify-between rounded-lg py-2.5 text-base font-medium text-muted-foreground hover:text-foreground"
                     >
                       {program.title}
                       <ArrowUpRight className="size-4 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
@@ -123,7 +123,7 @@ export function MobileMenu({
           <Link
             href="/privacy-policy"
             onClick={onClose}
-            className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted"
+            className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <ShieldCheck className="size-5" />
             Privacy Policy
@@ -132,11 +132,27 @@ export function MobileMenu({
           <Link
             href="/contact"
             onClick={onClose}
-            className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-muted"
+            className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <Phone className="size-5" />
             Contact
           </Link>
+
+          <a
+            href={siteConfig.applyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="mt-6 rounded-full bg-primary px-4 py-3.5 text-center text-base text-primary-foreground"
+          >
+            Apply Now
+          </a>
+          <a
+            href={siteConfig.phoneHref}
+            className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-3.5 text-center text-base"
+          >
+            <Phone className="size-5" /> Call {siteConfig.phone}
+          </a>
         </nav>
       </aside>
     </>

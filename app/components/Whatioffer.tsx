@@ -44,22 +44,22 @@ const portfolioSlides = [
     details: [
       "Conventional Loans — Freddie Mac, Fannie Mae",
       "Government Loans — FHA & VA",
-      "Lowest Interest — Fixed & ARM products",
-      "Quick turnaround ",
+      "Competitive rates — Fixed & ARM products",
+      "Clear timelines and regular updates",
     ],
     image: "/img/home.jpg",
   },
   {
     id: 3,
-    title: "Fast & Easy Purchase Process",
+    title: "A Simple Purchase Process",
     icon: KeyRound,
     description:
-      "Buying a home should feel easy. We make it look easy with a proven, streamlined process from first conversation to keys in hand.",
+      "Buying a home should feel manageable. We guide you through a clear, organized process from first conversation to keys in hand.",
     details: [
       "01 — Get a PreQual Letter & know your budget",
       "02 — Choose Your Home with your realtor or ours",
-      "03 — Win the Offer — we work our magic",
-      "04 — Close in no time and get your keys",
+      "03 — Make the Offer — we support your financing",
+      "04 — Close and get your keys",
     ],
     image: "/img/we.jpg",
   },
@@ -109,7 +109,7 @@ const WhatIOffer = () => {
       {/* ── Section Header ── */}
       <div className="text-center mb-10 md:mb-14">
         <p className="font-mono text-xs uppercase tracking-[.25em] text-primary mb-2">
-          Ray Corado Homes
+          One Nine Homes
         </p>
         <h2 className="text-4xl md:text-5xl font-bold text-foreground">
           Restoring Hope in <span className="text-primary">Homeownership</span>
@@ -204,13 +204,13 @@ const WhatIOffer = () => {
         <div className="flex items-center justify-center gap-4 mt-6">
           <button
             onClick={prevSlide}
-            className="p-2 rounded-full border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 text-muted-foreground"
+            className="flex size-11 items-center justify-center rounded-full border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 text-muted-foreground"
             aria-label="Previous slide"
           >
             <ChevronLeft size={20} />
           </button>
 
-          <div className="flex gap-2" role="tablist" aria-label="Select slide">
+          <div className="flex gap-0" role="tablist" aria-label="Select slide">
             {portfolioSlides.map((slide, index) => (
               <button
                 key={slide.id}
@@ -218,18 +218,22 @@ const WhatIOffer = () => {
                 role="tab"
                 aria-selected={currentSlide === index}
                 aria-label={`Go to slide ${index + 1}: ${slide.title}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  currentSlide === index
-                    ? "w-8 bg-primary"
-                    : "w-2 bg-muted hover:bg-muted-foreground"
-                }`}
-              />
+                className="group flex h-11 min-w-11 items-center justify-center"
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                    currentSlide === index
+                      ? "w-8 bg-primary"
+                      : "w-2.5 bg-muted-foreground/40 group-hover:bg-muted-foreground"
+                  }`}
+                />
+              </button>
             ))}
           </div>
 
           <button
             onClick={nextSlide}
-            className="p-2 rounded-full border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 text-muted-foreground"
+            className="flex size-11 items-center justify-center rounded-full border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 text-muted-foreground"
             aria-label="Next slide"
           >
             <ChevronRight size={20} />
@@ -240,10 +244,10 @@ const WhatIOffer = () => {
       {/* ── Trust strip (from site process section) ── */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
         {[
-          { icon: Sparkles, label: "Low Rates" },
-          { icon: Clock, label: "Quick Turnaround" },
+          { icon: Sparkles, label: "Competitive Rates" },
+          { icon: Clock, label: "Clear Timelines" },
           { icon: Shield, label: "Secure Process" },
-          { icon: Phone, label: "Hablamos Español" },
+          { icon: Phone, label: "Licensed in 11 States" },
         ].map(({ icon: Ico, label }) => (
           <div
             key={label}
@@ -266,7 +270,7 @@ const WhatIOffer = () => {
         </Link>
         <p className="mt-3 text-xs text-muted-foreground">
           Or call{" "}
-          <a href="tel:+19726083563" className="text-primary font-medium">
+          <a href="tel:+19726083563" className="inline-block py-2 text-primary font-medium">
             +1 (972) 608-3563
           </a>
         </p>
@@ -275,4 +279,4 @@ const WhatIOffer = () => {
   );
 };
 
-export default WhatIOffer;
+export default WhatIOffer;

@@ -3,18 +3,20 @@ import {
   ArrowUpRight, Building2, FileText, Home, Landmark, Map, RefreshCw, Shield, Activity,
 } from "lucide-react";
 import { loanPrograms } from "@/app/data/loanPrograms";
+import { pageMeta } from "@/lib/site";
 
 const icons = { Home, Shield, Landmark, Building2, RefreshCw, FileText, Activity, Map };
 
-export const metadata = {
-  title: "Loan Programs | Ray Corado Homes",
+export const metadata = pageMeta({
+  title: "Loan Programs",
   description:
-    "Explore mortgage programs designed around your goals — from conventional and FHA loans to jumbo, refinance, and home equity options.",
-};
+    "Explore mortgage programs designed around your goals — conventional, FHA, VA, jumbo, refinance, home equity, DSCR, bank statement, ITIN, non-QM, investment property, construction and rehab loans.",
+  path: "/loan-programs",
+});
 
 export default function LoanProgramsPage() {
   return (
-    <main className="pt-36">
+    <main className="pt-12">
       <section className="mx-auto max-w-7xl px-5 pb-16 lg:px-8 lg:pb-24">
         <p className="font-mono text-xs uppercase tracking-[.25em] text-primary">
           Explore your options
@@ -56,4 +58,4 @@ export default function LoanProgramsPage() {
       </section>
     </main>
   );
-}
+}

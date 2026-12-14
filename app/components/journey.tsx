@@ -14,7 +14,8 @@ function Journey() {
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
-                 target="_blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   href="https://westcaplending.loanzify.io/register/raybere-corado"
                   className="rounded-full bg-white px-8 py-3.5 font-semibold text-[#013BB6] transition-all hover:scale-105 hover:bg-[white]/90"
                 >
@@ -32,4 +33,4 @@ function Journey() {
   )
 }
 
-export default Journey
+export default Journey

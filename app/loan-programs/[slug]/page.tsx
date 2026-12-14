@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight, Home } from "lucide-react";
 import {
-  loanSlugs, getLoanProgram, programSteps, programTestimonial,
+  loanSlugs, getLoanProgram, programSteps, programTestimonial, TESTIMONIAL_DISCLOSURE,
 } from "@/app/data/loanPrograms";
+import { pageMeta, siteConfig } from "@/lib/site";
 
 export function generateStaticParams() {
   return loanSlugs;
@@ -15,7 +16,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const program = getLoanProgram(slug);
   return program
-    ? { title: `${program.title} | Ray Corado Homes`, description: program.description }
+    ? pageMeta({
+        title: program.title,
+        description: program.description,
+        path: `/loan-programs/${program.slug}`,
+      })
     : {};
 }
 
@@ -30,16 +35,16 @@ export default async function LoanProgramPage({
   const testimonial = programTestimonial(program);
 
   return (
-    <main className="pt-36">
+    <main className="pt-12">
       {/* HERO */}
       <section className="mx-auto max-w-7xl px-5 pb-24 lg:px-8 lg:pb-32">
         <Link
           href="/loan-programs"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"
+          className="inline-flex min-h-8 items-center gap-2 text-sm text-muted-foreground hover:text-primary"
         >
           <ChevronRight className="size-4 rotate-180" /> All loan programs
         </Link>
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_320px] lg:items-end">
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_320px] lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[.25em] text-primary">
               {program.accent}
@@ -58,7 +63,7 @@ export default async function LoanProgramPage({
                 Talk with Ray <ArrowRight className="size-4" />
               </Link>
               <a
-                href="tel:+19726083563"
+                href={siteConfig.phoneHref}
                 className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 font-semibold transition hover:border-primary hover:text-primary"
               >
                 +1 (972) 608-3563
@@ -69,8 +74,8 @@ export default async function LoanProgramPage({
             <Home className="size-7 text-primary" />
             <strong className="mt-8 block text-lg">Thoughtful guidance.</strong>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              We&apos;ll explain the details before you make a decision — and we
-              make our closing deadlines.
+              We&apos;ll explain the details before you make a decision, and we
+              work to keep your closing on schedule.
             </p>
           </div>
         </div>
@@ -144,7 +149,8 @@ export default async function LoanProgramPage({
         <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="text-lg font-medium">&ldquo;{testimonial.text}&rdquo;</p>
-            <span className="mt-3 block text-sm opacity-70">{testimonial.name}</span>
+            <span className="mt-3 block text-sm opacity-80">{testimonial.name}</span>
+            <span className="mt-3 block text-xs opacity-80">{TESTIMONIAL_DISCLOSURE}</span>
           </div>
           <Link
             href="/contact"
@@ -156,4 +162,4 @@ export default async function LoanProgramPage({
       </section>
     </main>
   );
-}
+}

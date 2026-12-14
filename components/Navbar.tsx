@@ -8,13 +8,36 @@ import {
   Home,
   Info,
   Landmark,
-  ShieldCheck,
   Phone,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { loanPrograms } from "@/app/data/loanPrograms";
+import { siteConfig } from "@/lib/site";
 import { MobileMenu } from "./MobileMenu";
+
+import { LOGO_ALT } from "@/lib/site";
+
+function AwardBar() {
+  return (
+    <div className="bg-[#0A1F44] text-white">
+      <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-1.5 sm:justify-start lg:px-8">
+        <Image
+          src={siteConfig.award.image}
+          alt={siteConfig.award.alt}
+          width={34}
+          height={56}
+          className="h-10 w-auto shrink-0 sm:h-14"
+          priority
+        />
+        <p className="truncate text-xs font-semibold tracking-wide sm:text-sm">
+          <span className="sm:hidden">D Magazine Best Mortgage Professional 2026</span>
+          <span className="hidden sm:inline">{siteConfig.award.bar}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -27,27 +50,24 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8 m-1 md:m-4">
-          <Link
-            href="/"
-            className="flex items-center gap-3 text-sm font-bold tracking-widest"
-          >
-            <div className="h-14 w-42 md:h-24 md:w-72 overflow-hidden rounded-md">
-              <Image
-                src="/img/3d.png"
-                alt="Ray Corado    A3D"
-                width={160}
-                height={160}
-                className="h-full w-full object-cover"
-              />
-            </div>
+      <header className="sticky inset-x-0 top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-xl">
+        <AwardBar />
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:h-24 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center">
+            <Image
+              src="/img/3d.png"
+              alt={LOGO_ALT}
+              width={2172}
+              height={724}
+              priority
+              className="h-14 w-auto md:h-20"
+            />
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm md:flex">
+          <nav className="hidden items-center gap-6 text-sm lg:flex">
             <Link
               href="/"
-              className={`flex items-center gap-1.5 ${active("/")}`}
+              className={`flex items-center gap-1.5 py-2 ${active("/")}`}
             >
               <Home className="size-4" />
               Home
@@ -55,7 +75,7 @@ export function Navbar() {
 
             <Link
               href="/about"
-              className={`flex items-center gap-1.5 ${active("/about")}`}
+              className={`flex items-center gap-1.5 py-2 ${active("/about")}`}
             >
               <Info className="size-4" />
               About
@@ -68,7 +88,9 @@ export function Navbar() {
             >
               <button
                 type="button"
-                className={`flex items-center gap-1.5 ${
+                aria-expanded={loanDrop}
+                onClick={() => setLoanDrop((v) => !v)}
+                className={`flex items-center gap-1.5 py-2 ${
                   pathname.startsWith("/loan-programs")
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
@@ -82,7 +104,7 @@ export function Navbar() {
               </button>
 
               <div
-                className={`absolute right-0 top-full w-64 pt-4 transition-opacity ${
+                className={`absolute right-0 top-full w-[34rem] pt-4 transition-opacity ${
                   loanDrop
                     ? "pointer-events-auto opacity-100"
                     : "pointer-events-none opacity-0"
@@ -92,53 +114,71 @@ export function Navbar() {
                   <p className="px-3 py-2 text-xs uppercase tracking-widest text-muted-foreground">
                     Mortgage options
                   </p>
-                  {loanPrograms.slice(0, 8).map((program) => (
-                    <Link
-                      key={program.slug}
-                      href={`/loan-programs/${program.slug}`}
-                      className="group flex items-center justify-between rounded-xl px-3 py-3 text-sm hover:bg-muted"
-                    >
-                      <span>{program.title}</span>
-                      <ArrowUpRight className="size-4 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
-                    </Link>
-                  ))}
+                  <div className="grid grid-cols-2">
+                    {loanPrograms.map((program) => (
+                      <Link
+                        key={program.slug}
+                        href={`/loan-programs/${program.slug}`}
+                        onClick={() => setLoanDrop(false)}
+                        className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm hover:bg-muted"
+                      >
+                        <span>{program.title}</span>
+                        <ArrowUpRight className="size-4 text-primary opacity-0 transition-opacity group-hover:opacity-100" />
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    href="/loan-programs"
+                    onClick={() => setLoanDrop(false)}
+                    className="mt-1 block rounded-xl px-3 py-2.5 text-sm font-semibold text-primary hover:bg-muted"
+                  >
+                    View all loan programs →
+                  </Link>
                 </div>
               </div>
             </div>
 
             <Link
-              href="/privacy-policy"
-              className={`flex items-center gap-1.5 ${active("/privacy-policy")}`}
-            >
-              <ShieldCheck className="size-4" />
-              Privacy Policy
-            </Link>
-
-            <Link
               href="/contact"
-              className={`flex items-center gap-1.5 ${active("/contact")}`}
+              className={`flex items-center gap-1.5 py-2 ${active("/contact")}`}
             >
-              <Phone className="size-4" />
               Contact
             </Link>
 
-            <Link
+            <a
+              href={siteConfig.phoneHref}
+              className="flex items-center gap-1.5 py-2 font-semibold text-foreground hover:text-primary"
+            >
+              <Phone className="size-4" />
+              {siteConfig.phone}
+            </a>
+
+            <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://westcaplending.loanzify.io/register/raybere-corado"
-              className="rounded-full bg-primary px-4 py-2 font-semibold text-primary-foreground transition hover:brightness-110"
+              href={siteConfig.applyUrl}
+              className="rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:brightness-110"
             >
               Apply Now
-            </Link>
+            </a>
           </nav>
 
-          <button
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            className="rounded-full border border-border p-2 md:hidden"
-          >
-            <Menu className="size-5" />
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={siteConfig.phoneHref}
+              aria-label={`Call ${siteConfig.phone}`}
+              className="flex size-11 items-center justify-center rounded-full border border-border"
+            >
+              <Phone className="size-5" />
+            </a>
+            <button
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              className="flex size-11 items-center justify-center rounded-full border border-border"
+            >
+              <Menu className="size-5" />
+            </button>
+          </div>
         </div>
       </header>
       <MobileMenu open={open} onClose={() => setOpen(false)} />

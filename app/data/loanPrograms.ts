@@ -38,7 +38,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Not government-insured",
     icon: "Home",
     category: "buy",
-    seoTitle: "Conventional Loans (Fixed & ARM) | RC Homes",
+    seoTitle: "Conventional Loans (Fixed & ARM) | One Nine Homes",
     seoDescription:
       "Conventional fixed-rate and adjustable-rate mortgages. Learn down payment options, PMI, and qualification guidelines with a licensed loan originator.",
     disclaimer:
@@ -68,7 +68,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Government-insured",
     icon: "Shield",
     category: "buy",
-    seoTitle: "FHA Loans | Low Down Payment Mortgages | RC Homes",
+    seoTitle: "FHA Loans | Low Down Payment Mortgages | One Nine Homes",
     seoDescription:
       "FHA-insured mortgages. Learn about the 3.5% down payment option for eligible borrowers, mortgage insurance premiums, owner-occupancy rules, and loan limits.",
     disclaimer:
@@ -98,7 +98,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "For eligible veterans",
     icon: "Landmark",
     category: "buy",
-    seoTitle: "VA Home Loans for Eligible Veterans | RC Homes",
+    seoTitle: "VA Home Loans for Eligible Veterans | One Nine Homes",
     seoDescription:
       "VA-backed mortgages for eligible veterans, active-duty service members, and surviving spouses. Zero down payment may be available; VA funding fee may apply.",
     disclaimer:
@@ -128,7 +128,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Above conforming limits",
     icon: "Building2",
     category: "buy",
-    seoTitle: "Jumbo Loans Above Conforming Limits | RC Homes",
+    seoTitle: "Jumbo Loans Above Conforming Limits | One Nine Homes",
     seoDescription:
       "Financing above conforming loan limits for higher-value properties. Learn about reserves, down payment, and documentation requirements for jumbo loans.",
     disclaimer:
@@ -162,7 +162,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Rate · Term · Cash-out",
     icon: "RefreshCw",
     category: "refinance",
-    seoTitle: "Mortgage Refinance — Rate, Term, or Cash-Out | RC Homes",
+    seoTitle: "Mortgage Refinance — Rate, Term, or Cash-Out | One Nine Homes",
     seoDescription:
       "Refinance to change your rate or term, or access home equity. Understand break-even, closing costs, and how refinancing can increase lifetime cost.",
     disclaimer:
@@ -192,7 +192,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Secured by your home",
     icon: "Map",
     category: "refinance",
-    seoTitle: "Home Equity Loans & HELOCs | RC Homes",
+    seoTitle: "Home Equity Loans & HELOCs | One Nine Homes",
     seoDescription:
       "Compare fixed-rate home equity loans, HELOCs, and cash-out refinances. Understand secured-debt risk, Texas rules, and which product fits your goal.",
     disclaimer:
@@ -226,7 +226,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Qualify on cash flow",
     icon: "Building2",
     category: "investor",
-    seoTitle: "DSCR Loans for Investment Property | RC Homes",
+    seoTitle: "DSCR Loans for Investment Property | One Nine Homes",
     seoDescription:
       "Investment-property financing based on the property's debt service coverage ratio (DSCR) rather than personal income. Non-QM; rates and terms vary by lender.",
     disclaimer:
@@ -256,7 +256,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Self-employed friendly",
     icon: "FileText",
     category: "investor",
-    seoTitle: "Bank Statement Loans for Self-Employed | RC Homes",
+    seoTitle: "Bank Statement Loans for Self-Employed | One Nine Homes",
     seoDescription:
       "Qualify using bank statements instead of tax returns. Non-QM product for self-employed borrowers. Documentation, rates, and terms vary by lender.",
     disclaimer:
@@ -286,7 +286,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "File with an ITIN",
     icon: "Landmark",
     category: "investor",
-    seoTitle: "ITIN Mortgages for Borrowers Without an SSN | RC Homes",
+    seoTitle: "ITIN Mortgages for Borrowers Without an SSN | One Nine Homes",
     seoDescription:
       "Non-QM mortgage financing for borrowers who file taxes with an ITIN. Documentation, down payment, and eligibility vary by lender.",
     disclaimer:
@@ -316,7 +316,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Outside QM guidelines",
     icon: "Activity",
     category: "investor",
-    seoTitle: "Non-QM Loans — Flexible Income Documentation | RC Homes",
+    seoTitle: "Non-QM Loans — Flexible Income Documentation | One Nine Homes",
     seoDescription:
       "Non-QM mortgages for borrowers whose income doesn't fit conventional guidelines. Not Qualified Mortgages; different consumer protections apply.",
     disclaimer:
@@ -346,7 +346,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "For rental properties",
     icon: "Building2",
     category: "investor",
-    seoTitle: "Investment Property Financing | RC Homes",
+    seoTitle: "Investment Property Financing | One Nine Homes",
     seoDescription:
       "Financing for rental properties, short-term rentals, and portfolio growth. Conventional and non-QM options available; guidelines vary by lender.",
     disclaimer:
@@ -380,7 +380,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Build from the ground up",
     icon: "FileText",
     category: "specialty",
-    seoTitle: "Construction & Renovation Loans | RC Homes",
+    seoTitle: "Construction & Renovation Loans | One Nine Homes",
     seoDescription:
       "Draw-based construction financing for new builds and major renovations. Draw schedules, inspections, and timelines apply; terms vary by lender.",
     disclaimer:
@@ -410,7 +410,7 @@ export const loanPrograms: LoanProgram[] = [
     accent: "Purchase + renovation",
     icon: "FileText",
     category: "specialty",
-    seoTitle: "Rehab & Renovation Mortgages | RC Homes",
+    seoTitle: "Rehab & Renovation Mortgages | One Nine Homes",
     seoDescription:
       "Purchase or refinance and include renovation costs in one loan. After-improved value, draw schedules, and contractor rules apply; eligibility varies by program.",
     disclaimer:
@@ -478,7 +478,7 @@ export const loanCategories: Record<
 };
 
 export const globalLoanDisclaimer =
-  "All loans subject to credit approval, underwriting, and property appraisal. Rates, terms, and program availability vary by lender and state. Non-QM products are not government-insured and may carry different consumer protections. RC Homes does not originate loans in states where it is not licensed.";
+  "All loans subject to credit approval, underwriting, and property appraisal. Rates, terms, and program availability vary by lender and state. Non-QM products are not government-insured and may carry different consumer protections. One Nine Homes does not originate loans in states where it is not licensed.";
 
 // FIXED: removed the "…{program.title.toLowerCase()} option" auto-generated
 // phrasing that the audit flagged as awkward ("conventional loans option",
@@ -507,31 +507,39 @@ export function programSteps(program: LoanProgram) {
 }
 
 // ============================================================
-// TESTIMONIALS — P0 COMPLIANCE BLOCK
-// The audit flagged "verify testimonial authenticity and consent."
-// Before publishing:
-//   1. Confirm each named reviewer is a real, identifiable client.
-//   2. Obtain written consent to publish name, occupation, and quote.
-//   3. Keep the consent on file and review annually.
-//   4. If consent cannot be obtained, remove or anonymize.
-// Do NOT publish until this is cleared by compliance.
+// TESTIMONIALS
+// Each quote is tagged with the product it was given about, so a refinance
+// quote never appears on a VA, ITIN, Non-QM, Construction or DSCR page.
+// Chavi to confirm written permission is on file for each named reviewer.
 // ============================================================
-const testimonials = [
+type Testimonial = { name: string; text: string; programs: string[] | "any" };
+
+const testimonials: Testimonial[] = [
   {
     name: "Lauren R. Law — Business Woman",
     text: "Mr. Corado and his team I worked with on my Refinance were very helpful and knowledgeable if I had any questions. They made the experience smooth with as little stress as possible.",
-  },
-  {
-    name: "Ruben S. Salomon Lopez — Delivery Driver",
-    text: "Everything was very professional. Thank you Mr. Corado!",
+    programs: ["refinance"],
   },
   {
     name: "Maureen Ringenoldus — IT Programmer",
     text: "I want to personally thank you and others who worked to facilitate our refinance closing. You stayed on top of every detail.",
+    programs: ["refinance"],
+  },
+  {
+    // Not product-specific, so it may appear on any program page.
+    name: "Ruben S. Salomon Lopez — Delivery Driver",
+    text: "Everything was very professional. Thank you Mr. Corado!",
+    programs: "any",
   },
 ];
 
-export function programTestimonial(program: LoanProgram) {
-  const index = loanPrograms.findIndex((p) => p.slug === program.slug);
-  return testimonials[index % testimonials.length];
+export const TESTIMONIAL_DISCLOSURE =
+  "Testimonials reflect the experience of individual clients and are not a guarantee of future results. Your experience may differ.";
+
+export function programTestimonial(program: LoanProgram): Testimonial {
+  const specific = testimonials.filter(
+    (t) => t.programs !== "any" && t.programs.includes(program.slug),
+  );
+  if (specific.length) return specific[0];
+  return testimonials.find((t) => t.programs === "any")!;
 }

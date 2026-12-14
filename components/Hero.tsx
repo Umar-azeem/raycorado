@@ -1,6 +1,7 @@
 import { Sparkles, TrendingUp, Home, Shield } from "lucide-react";
 import { Button } from "./Button";
 import Image from "next/image";
+import { siteConfig } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -37,7 +38,7 @@ export function Hero() {
               <div className="relative h-40 w-80 overflow-hidden rounded-full border-4 border-primary/20 shadow-xl shadow-primary/25 transition-transform duration-500 ease-out group-hover:scale-105">
                 <Image
                   src="/img/ray.png"
-                  alt="Ray Corado, Branch Manager and Loan Originator at RC Homes"
+                  alt="Ray Corado, Branch Manager and Loan Originator at One Nine Homes"
                   fill
                   sizes="(max-width: 768px) 80vw, 320px"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
@@ -59,7 +60,7 @@ export function Hero() {
           <Button
             target="_blank"
             rel="noopener noreferrer"
-            href="https://westcaplending.loanzify.io/register/raybere-corado"
+            href={siteConfig.applyUrl}
           >
             Apply Now
           </Button>
@@ -68,11 +69,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary">
-          <Sparkles className="size-4" />
-          Ray Corado
-        </div>
       </div>
     </section>
   );
-}
+}

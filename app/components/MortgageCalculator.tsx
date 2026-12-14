@@ -5,6 +5,10 @@ import { BarChart3, Check, ArrowRight } from "lucide-react";
 
 // ---------- math helpers ----------
 
+const RATE_MIN = 1;
+const RATE_MAX = 15;
+const clampRate = (v: number) => Math.min(RATE_MAX, Math.max(RATE_MIN, v));
+
 function calcMonthlyPI(principal: number, annualRatePct: number, years: number) {
   const r = annualRatePct / 100 / 12;
   const n = years * 12;
@@ -125,6 +129,7 @@ export default function MortgageCalculator() {
   const [price, setPrice] = useState(425000);
   const [down, setDown] = useState(85000);
   const [rate, setRate] = useState(6.5);
+  const [rateInput, setRateInput] = useState("6.5");
   const [years, setYears] = useState(30);
   const [veteran, setVeteran] = useState(false);
 
@@ -196,17 +201,30 @@ export default function MortgageCalculator() {
 
         <div className="grid grid-cols-2 gap-4 mb-1.5">
           <label className="block text-[13px] font-semibold text-[#013BB6]">
-            Interest rate
+            Interest rate (%)
+            <span className="block text-[11px] font-normal text-[#6b7690]">
+              Sample rate, not an offer
+            </span>
             <input
               type="number"
-              step={0.1}
-              value={rate}
-              onChange={(e) => setRate(+e.target.value)}
+              inputMode="decimal"
+              step={0.125}
+              min={RATE_MIN}
+              max={RATE_MAX}
+              value={rateInput}
+              onChange={(e) => {
+                setRateInput(e.target.value);
+                const v = parseFloat(e.target.value);
+                if (!Number.isNaN(v)) setRate(clampRate(v));
+              }}
+              onBlur={() => setRateInput(String(rate))}
+              aria-describedby="rate-help"
               className="w-full mt-2 px-3 py-2.5 rounded-[10px] border border-[#e2e7f1] bg-[#f5f7fb] font-mono text-sm text-[#14213d] focus:outline-none focus:ring-2 focus:ring-[#0b7c8c] focus:bg-white"
             />
           </label>
           <label className="block text-[13px] font-semibold text-[#013BB6]">
             Loan term
+            <span className="block text-[11px] font-normal text-[#6b7690]">&nbsp;</span>
             <select
               value={years}
               onChange={(e) => setYears(+e.target.value)}
@@ -218,6 +236,9 @@ export default function MortgageCalculator() {
             </select>
           </label>
         </div>
+        <p id="rate-help" className="text-[11.5px] text-[#6b7690]">
+          Enter a rate between {RATE_MIN}% and {RATE_MAX}%.
+        </p>
 
         <button
           type="button"
@@ -240,8 +261,8 @@ export default function MortgageCalculator() {
 
         {veteran && (
           <p className="text-[12.5px] text-[#6b7690] leading-relaxed mt-2.5 pl-0.5">
-            VA loans typically allow 0% down and skip PMI entirely — this estimate removes mortgage insurance
-            accordingly.
+            VA loans typically allow 0% down and have no monthly mortgage insurance, so this estimate removes it.
+            The one-time VA funding fee is not included.
           </p>
         )}
       </div>
@@ -306,15 +327,17 @@ export default function MortgageCalculator() {
         </div>
 
         <a
-          href="#contact"
+          href="/contact"
           className="mt-auto flex items-center justify-center gap-2 bg-[#013BB6] hover:bg-[#2160e7] transition-colors text-white font-semibold text-[14.5px] px-4.5 py-3.5 rounded-xl"
         >
           Get a personalized quote <ArrowRight size={17} />
         </a>
         <small className="block text-center text-white text-[11px] leading-relaxed mt-3.5">
-          Estimates are for illustration only and do not include property taxes, homeowners insurance, or HOA fees.
+          Estimates are for illustration only and do not include property taxes, homeowners insurance, HOA fees, or
+          the VA funding fee. Rates shown are examples, not an offer of credit, and may change or not be available at
+          commitment or closing. All loans subject to credit approval.
         </small>
       </div>
     </div>
   );
-}
+}

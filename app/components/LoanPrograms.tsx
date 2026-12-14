@@ -21,7 +21,7 @@ const loanCategories = [
   },
   {
     label: "Bank Statement Loans (BSL)",
-    slug: "/bank-statement-loans",
+    slug: "bank-statement-loans",
     icon: TrendingUp,
   },
   {
@@ -113,4 +113,4 @@ function LoanPrograms() {
   );
 }
 
-export default LoanPrograms;
+export default LoanPrograms;

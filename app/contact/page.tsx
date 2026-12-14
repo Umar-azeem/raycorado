@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import Link from "next/link";
+import { siteConfig, licensedStatesText } from "@/lib/site";
+import { SocialLinks } from "@/components/SocialLinks";
 import {
   Mail,
   MapPin,
@@ -13,12 +16,9 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-const PRIMARY_EMAIL = "rcorado@westcapitallending.com";
-const SECONDARY_EMAIL = "info@raycorado.com";
-const OFFICE_PHONE = "+1 (972) 608-3563";
-
-// P0: mobile number removed (was a duplicate of the office line, unverified).
-// Add back only after you confirm the correct direct/mobile number.
+const PRIMARY_EMAIL = siteConfig.email;
+const SECONDARY_EMAIL = siteConfig.secondaryEmail;
+const OFFICE_PHONE = siteConfig.phone;
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,6 +59,21 @@ export default function ContactPage() {
         body: JSON.stringify(payload),
       });
 
+      if (res.status === 503) {
+        // Email service not configured yet: open the visitor's email app
+        // with the inquiry filled in so the lead is not lost.
+        const subject = encodeURIComponent(
+          `Website inquiry: ${payload.firstName} ${payload.lastName}`,
+        );
+        const body = encodeURIComponent(
+          `Name: ${payload.firstName} ${payload.lastName}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nExploring: ${payload.intent}\nSMS consent: ${smsConsent ? "Yes" : "No"}\n\n${payload.message}`,
+        );
+        window.location.href = `mailto:${PRIMARY_EMAIL}?subject=${subject}&body=${body}`;
+        setSent(true);
+        form.reset();
+        setSmsConsent(false);
+        return;
+      }
       if (!res.ok) throw new Error("Submission failed");
       setSent(true);
       form.reset();
@@ -77,16 +92,13 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="pt-16 overflow-x-hidden">
+    <main className="overflow-x-hidden">
       {/* Hero */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1560520653-9e0e4c89a7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
-            }}
+            style={{ backgroundImage: "url('/img/home.jpg')" }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/60" />
           <div className="absolute inset-0 bg-primary/5" />
@@ -131,13 +143,13 @@ export default function ContactPage() {
             {/* P1: direct call / text / email / scheduling */}
             <div className="mt-10 grid grid-cols-2 gap-3">
               <a
-                href="tel:+19726083563"
+                href={siteConfig.phoneHref}
                 className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
               >
                 <Phone className="size-4 text-primary" /> Call
               </a>
               <a
-                href="sms:+19726083563"
+                href={siteConfig.smsHref}
                 className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
               >
                 <MessageSquare className="size-4 text-primary" /> Text
@@ -149,7 +161,7 @@ export default function ContactPage() {
                 <Mail className="size-4 text-primary" /> Email
               </a>
               <a
-                href="https://westcaplending.loanzify.io/register/raybere-corado"
+                href={siteConfig.applyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-medium hover:border-primary hover:text-primary transition-colors"
@@ -163,121 +175,64 @@ export default function ContactPage() {
               <div className="flex flex-col gap-2">
                 <a
                   href={`mailto:${PRIMARY_EMAIL}`}
-                  className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
+                  className="flex min-h-8 items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
                 >
                   <Mail className="size-5 text-primary" />
                   {PRIMARY_EMAIL}
                 </a>
                 <a
                   href={`mailto:${SECONDARY_EMAIL}`}
-                  className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group ml-8"
+                  className="flex min-h-8 items-center gap-3 text-muted-foreground hover:text-primary transition-colors group ml-8"
                 >
                   {SECONDARY_EMAIL}
                 </a>
               </div>
 
               <a
-                href="tel:+19726083563"
-                className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
+                href={siteConfig.phoneHref}
+                className="flex min-h-8 items-center gap-3 text-muted-foreground hover:text-primary transition-colors group"
               >
                 <Phone className="size-5 text-primary" />
                 {OFFICE_PHONE}
               </a>
 
-              {/* P1: office hours — CONFIRM these before publishing */}
               <div className="flex items-start gap-3 text-muted-foreground">
                 <Clock className="size-5 text-primary mt-0.5 shrink-0" />
                 <div className="flex flex-col gap-1">
-                  <span>Mon – Fri: 8 AM – 5 PM</span>
-                  <span>Sat: 8 AM – 2 PM</span>
-                  <span>Sun: Closed</span>
-                  <span className="text-xs italic">
-                    (confirm hours with compliance before publish)
-                  </span>
+                  {siteConfig.hours.map((h) => (
+                    <span key={h}>{h}</span>
+                  ))}
                 </div>
               </div>
 
-              {/* P0: single verified office only. Add others after NMLS validation. */}
               <div className="flex items-start gap-3 text-muted-foreground">
                 <MapPin className="size-5 text-primary mt-0.5 shrink-0" />
                 <div className="flex flex-col gap-1">
                   <span className="font-medium text-foreground">
                     Office
                   </span>
-                  17911 Von Karman Ave, Suite 400
+                  {siteConfig.address.street}
                   <br />
-                  Irvine, CA 92614
+                  {siteConfig.address.cityStateZip}
                 </div>
               </div>
             </div>
 
-            {/* P1: social */}
             <div className="mt-10">
               <p className="text-sm font-medium text-muted-foreground mb-4">
                 Connect with us
               </p>
-              <div className="flex gap-4">
-                <a
-                  href="https://www.facebook.com/RayCoradoHomes"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-primary/10 text-primary hover:bg-[#1877f2] hover:text-white transition-all duration-300 hover:scale-110"
-                  aria-label="Facebook"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 320 512" className="size-5">
-                    <path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z" />
-                  </svg>
-                </a>
-                <a
-                  href="http://linkedin.com/in/raycorado/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-primary/10 text-primary hover:bg-[#0077b5] hover:text-white transition-all duration-300 hover:scale-110"
-                  aria-label="LinkedIn"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512" className="size-5">
-                    <path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.instagram.com/raycorado/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-primary/10 text-primary hover:bg-[#c13584] hover:text-white transition-all duration-300 hover:scale-110"
-                  aria-label="Instagram"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512" className="size-5">
-                    <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.youtube.com/@raycorado/featured"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-full bg-primary/10 text-primary hover:bg-[#ff0000] hover:text-white transition-all duration-300 hover:scale-110"
-                  aria-label="YouTube"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 576 512" className="size-5">
-                    <path d="M549.7 124.1c-6.3-23.7-24.8-42.3-48.3-48.6C458.8 64 288 64 288 64S117.2 64 74.6 75.5c-23.5 6.3-42 24.9-48.3 48.6-11.4 42.9-11.4 132.3-11.4 132.3s0 89.4 11.4 132.3c6.3 23.7 24.8 41.5 48.3 47.8C117.2 448 288 448 288 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zm-317.5 213.5V175.2l142.7 81.2-142.7 81.2z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://www.zillow.com/profile/raycorado"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary transition-all duration-300 hover:scale-110 hover:bg-[#006AFF] hover:text-white"
-                  aria-label="Zillow"
-                >
-                  <span className="text-[10px] font-bold">Z</span>
-                </a>
-              </div>
+              <SocialLinks />
             </div>
 
             {/* Licensing */}
             <div className="mt-10 rounded-xl border border-border bg-card/60 p-4 text-xs text-muted-foreground leading-relaxed">
-              <p className="font-medium text-foreground">NMLS# 1848722</p>
+              <p className="font-medium text-foreground">
+                {siteConfig.loanOfficer}, NMLS #{siteConfig.nmls}
+              </p>
+              <p className="mt-1">Licensed in: {licensedStatesText}</p>
               <p className="mt-1">
-                Licensed in: AZ, CA, CO, FL, MD, MI, PA, TN, TX, VA, WA
+                Powered by {siteConfig.companyName}, NMLS #{siteConfig.companyNmls}
               </p>
             </div>
           </div>
@@ -307,7 +262,7 @@ export default function ContactPage() {
                 </button>
               </div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form className="contact-form relative" onSubmit={handleSubmit}>
                 {/* P1: honeypot, hidden from users */}
                 <div className="absolute left-[-9999px]" aria-hidden="true">
                   <label>
@@ -410,13 +365,21 @@ export default function ContactPage() {
                     name="smsConsent"
                     checked={smsConsent}
                     onChange={(e) => setSmsConsent(e.target.checked)}
-                    className="mt-0.5 size-4 rounded border-input accent-primary"
+                    className="mt-0.5 size-5 shrink-0 rounded border-input accent-primary"
                   />
                   <span>
-                    I agree to receive SMS text messages from RC Homes about my
-                    inquiry. Message frequency varies. Message &amp; data rates
-                    may apply. Reply STOP to opt out or HELP for help. Consent
-                    is not a condition of purchase.
+                    I agree to receive SMS text messages from One Nine Homes
+                    about my inquiry. Message frequency varies. Message &amp;
+                    data rates may apply. Reply STOP to opt out or HELP for
+                    help. Consent is not a condition of purchase. See our{" "}
+                    <Link href="/privacy-policy" className="text-primary underline">
+                      Privacy Policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/terms-of-use" className="text-primary underline">
+                      Terms of Use
+                    </Link>
+                    .
                   </span>
                 </label>
 
@@ -446,4 +409,4 @@ export default function ContactPage() {
       </section>
     </main>
   );
-}
+}

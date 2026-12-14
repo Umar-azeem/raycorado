@@ -12,18 +12,21 @@ import {
   ArrowUpRight,
   CheckCircle,
 } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { pageMeta, siteConfig, licensedStatesText } from "@/lib/site";
 
-export const metadata = {
-  title: "Privacy Policy | Ray Corado Homes",
+export const metadata = pageMeta({
+  title: "Privacy Policy",
   description:
-    "Learn how Ray Corado Homes collects, uses, and protects your personal information. Your privacy matters to us.",
-};
+    "Learn how One Nine Homes collects, uses, and protects your personal information, including SMS messaging disclosures.",
+  path: "/privacy-policy",
+});
 
 const sections = [
   {
     icon: Shield,
     title: "Introduction",
-    content: `At Ray Corado Homes, your privacy is important to us. This Privacy Policy outlines how we collect, use, and protect your personal information, including any SMS disclosures as required by law. By using our website or services, you consent to the practices described in this policy.`,
+    content: `At One Nine Homes, your privacy is important to us. This Privacy Policy outlines how we collect, use, and protect your personal information, including any SMS disclosures as required by law. By using our website or services, you consent to the practices described in this policy.`,
   },
   {
     icon: FileText,
@@ -45,20 +48,21 @@ const sections = [
       "To contact you regarding your inquiries or transactions",
       "To send SMS messages for updates, notifications, or marketing purposes (if consent is given)",
     ],
-    note: "By providing your phone number and submitting forms on our website, you are consenting to receive SMS text messages from Ray Corado Homes. Message frequency may vary.",
+    note: "SMS messages are sent only if you check the SMS consent box on our contact form. Consent is not a condition of purchase. Message frequency may vary.",
   },
   {
     icon: Mail,
     title: "SMS Disclosure",
-    content: `By clicking "Submit," you agree to Ray Corado Homes' Terms of Use and Privacy Policy. You consent to receive phone calls and SMS messages from Ray Corado Homes to provide updates on your loan progress and/or for marketing purposes. Message frequency depends on your activity. You may opt-out by texting "STOP". Message and data rates may apply. Reply "HELP" to receive help.`,
+    content: `By checking the SMS consent box and clicking "Send my message," you agree to One Nine Homes' Terms of Use and Privacy Policy. You consent to receive phone calls and SMS messages from One Nine Homes to provide updates on your loan progress and/or for marketing purposes. Message frequency depends on your activity. You may opt-out by texting "STOP". Message and data rates may apply. Reply "HELP" to receive help.`,
     list: [
-      "Receive text messages and notifications from Ray Corado Homes.",
+      "Receive text messages and notifications from One Nine Homes.",
       "Allow us to use your information in compliance with this Privacy Policy.",
       "Message Frequency: Message frequency depends on your activity.",
       'Opt-Out Instructions: Reply "STOP" to any text message to unsubscribe from future messaging.',
       'Help Information: Reply "HELP" to receive more information.',
       "Rates: Message and data rates may apply based on your mobile carrier.",
     ],
+    termsLink: true,
   },
   {
     icon: Share2,
@@ -105,15 +109,15 @@ const sections = [
   {
     icon: Shield,
     title: "Licensing & NMLS",
-    content: `Ray Corado Homes is committed to transparent, compliant lending. NMLS# 1848722. Licensed in: AZ, CA, CO, FL, MD, MI, PA, TN, TX, VA, WA. Equal Housing Opportunity.`,
+    content: `One Nine Homes is committed to transparent, compliant lending. Ray Corado, NMLS #1848722. Licensed in: ${licensedStatesText}. Powered by West Capital Lending, NMLS #1566096. Equal Housing Opportunity.`,
   },
 ];
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="pt-16 overflow-x-hidden rounded-2xl">
+    <main className="overflow-x-hidden">
       {/* Hero Section */}
-      <section className="relative rounded-2xl bg-gradient-to-r from-[#033DB7] to-[#447df8] py-16 lg:py-24">
+      <section className="relative bg-gradient-to-r from-[#033DB7] to-[#447df8] py-16 lg:py-24">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0 bg-grid-pattern" />
         </div>
@@ -126,16 +130,12 @@ export default function PrivacyPolicyPage() {
             Your Privacy <span className="text-[#63F807]">Matters</span>
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-white/80 text-lg">
-            Learn how Ray Corado Homes collects, uses, and protects your
+            Learn how One Nine Homes collects, uses, and protects your
             personal information.
           </p>
           <p className="mt-2 text-sm text-white/60">
             Last updated:{" "}
-            {new Date().toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+            December 15, 2026
           </p>
         </div>
       </section>
@@ -170,6 +170,15 @@ export default function PrivacyPolicyPage() {
                       </ul>
                     )}
 
+                    {"termsLink" in section && section.termsLink && (
+                      <p>
+                        Read our{" "}
+                        <Link href="/terms-of-use" className="text-primary underline">
+                          Terms of Use
+                        </Link>
+                        .
+                      </p>
+                    )}
                     {section.note && (
                       <div className="mt-3 rounded-lg bg-primary/5 p-3 text-sm text-primary">
                         <p className="font-medium">{section.note}</p>
@@ -186,13 +195,6 @@ export default function PrivacyPolicyPage() {
                           Office: +1 (972) 608-3563
                         </a>
                         <a
-                          href="tel:+19726083563"
-                          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                        >
-                          <Phone className="size-4 text-primary" />
-                          Mobile: +1 (972) 608-3563
-                        </a>
-                        <a
                           href="mailto:rcorado@westcapitallending.com"
                           className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
                         >
@@ -206,6 +208,10 @@ export default function PrivacyPolicyPage() {
                           <Mail className="size-4 text-primary" />
                           info@raycorado.com
                         </a>
+                        <p className="flex items-start gap-2 text-muted-foreground">
+                          <MapPin className="size-4 text-primary mt-0.5 shrink-0" />
+                          {siteConfig.address.street}, {siteConfig.address.cityStateZip}
+                        </p>
                       </div>
                     )}
                   </div>
