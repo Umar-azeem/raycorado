@@ -20,8 +20,13 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 - Crawled all 20 pages: zero 404s.
 
 ## Step 4: Compliance
+<<<<<<< HEAD
 - New /terms-of-use page. **It is a draft: Chavi / West Capital Lending to supply or approve the final text.** It is linked in the footer and beside the SMS checkbox.
 - The SMS consent now says "One Nine Homes" on both the form and the Privacy Policy. The policy now refers to the "Send my message" button.
+=======
+- /terms-of-use page, linked in the footer and beside the SMS checkbox. **It contains no developer-written legal text.** It shows only the SMS consent statement and the licensing lines already on the site. Paste the approved Terms text into `lib/terms.ts` (`TERMS_OF_USE_SECTIONS`) and it appears on the page.
+- SMS consent: one statement, `SMS_CONSENT_TEXT` in `lib/site.ts`, appears word for word on the Contact checkbox, in the Privacy Policy and on the Terms page. **This narrows the old Privacy Policy wording.** That wording also covered phone calls and marketing, which the checkbox never asked for. If compliance wants calls or marketing included, change `SMS_CONSENT_TEXT` and all three places update. The policy now refers to the "Send my message" button.
+>>>>>>> d30ae55 (fix 2nd)
 - Every page footer: Ray Corado NMLS #1848722 with the 11 states, West Capital Lending NMLS #1566096, "Powered by West Capital Lending", the NMLS Consumer Access link, the Equal Housing Opportunity logo and a rate disclaimer.
 - "Low Rates", "Lowest Interest" and "Fast Approval Process" are now "Competitive rates", "Clear timelines" and "Organized approval process".
 
@@ -68,8 +73,22 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 - About bio: added "Named a D Magazine Best Mortgage Professional in 2026."
 - The badge is unlinked until D Magazine's usage terms are confirmed.
 
+<<<<<<< HEAD
 ## Still with Chavi
 1. Final Terms of Use text.
+=======
+## Second audit (Dec 15)
+- 77 automated checks run against the production build: all pass. They cover every route, links, metadata, robots, sitemap, favicon, the form, the calculator, the award and mobile at 375 and 768 px.
+- Fixed in this pass:
+  - SMS wording made identical on all three pages.
+  - Developer-drafted Terms of Use and Disclosures text removed.
+  - Contact page: the second "Connect with us" is now "Follow us".
+  - Privacy contact links enlarged to the 32 px minimum.
+- External links: the Zillow URL (zillow.com/profile/raycorado) opens Zillow's generic lender directory, not Ray's profile. Chavi needs to send the correct profile URL. Facebook, Instagram, LinkedIn and NMLS Consumer Access block automated checks, so click them by hand.
+
+## Still with Chavi
+1. Final Terms of Use text, for `lib/terms.ts`.
+>>>>>>> d30ae55 (fix 2nd)
 2. Which Texas notice version applies (company or banker).
 3. The award footnote wording.
 4. Written permission for each testimonial.
@@ -77,3 +96,9 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 6. Rename the Facebook page / URL to One Nine Homes, then update `social.facebook` in `lib/site.ts`.
 7. Confirm "Background in financial analysis & accounting". It was kept.
 8. Resend keys, so test submissions reach Chavi.
+<<<<<<< HEAD
+=======
+9. Approve the SMS consent text, and decide whether calls or marketing should be included.
+10. Approve the developer-written disclosure lines the fix list asked for without giving wording: the rate disclaimer and the testimonial disclosure.
+11. Correct Zillow profile URL.
+>>>>>>> d30ae55 (fix 2nd)

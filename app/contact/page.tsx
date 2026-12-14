@@ -2,7 +2,11 @@
 
 import { useState, FormEvent } from "react";
 import Link from "next/link";
+<<<<<<< HEAD
 import { siteConfig, licensedStatesText } from "@/lib/site";
+=======
+import { siteConfig, licensedStatesText, SMS_CONSENT_TEXT } from "@/lib/site";
+>>>>>>> d30ae55 (fix 2nd)
 import { SocialLinks } from "@/components/SocialLinks";
 import {
   Mail,
@@ -220,7 +224,11 @@ export default function ContactPage() {
 
             <div className="mt-10">
               <p className="text-sm font-medium text-muted-foreground mb-4">
+<<<<<<< HEAD
                 Connect with us
+=======
+                Follow us
+>>>>>>> d30ae55 (fix 2nd)
               </p>
               <SocialLinks />
             </div>
@@ -368,10 +376,14 @@ export default function ContactPage() {
                     className="mt-0.5 size-5 shrink-0 rounded border-input accent-primary"
                   />
                   <span>
+<<<<<<< HEAD
                     I agree to receive SMS text messages from One Nine Homes
                     about my inquiry. Message frequency varies. Message &amp;
                     data rates may apply. Reply STOP to opt out or HELP for
                     help. Consent is not a condition of purchase. See our{" "}
+=======
+                    {SMS_CONSENT_TEXT} See our{" "}
+>>>>>>> d30ae55 (fix 2nd)
                     <Link href="/privacy-policy" className="text-primary underline">
                       Privacy Policy
                     </Link>{" "}

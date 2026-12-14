@@ -61,6 +61,7 @@ export default function DisclosuresPage() {
           department&rsquo;s website at www.sml.texas.gov.
         </p>
       </section>
+<<<<<<< HEAD
       <section>
         <h2>Rates and testimonials</h2>
         <p className="mt-3">
@@ -70,6 +71,8 @@ export default function DisclosuresPage() {
           are not a guarantee of future results; your experience may differ.
         </p>
       </section>
+=======
+>>>>>>> d30ae55 (fix 2nd)
     </LegalPage>
   );
 }

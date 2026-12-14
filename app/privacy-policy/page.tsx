@@ -13,7 +13,11 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { MapPin } from "lucide-react";
+<<<<<<< HEAD
 import { pageMeta, siteConfig, licensedStatesText } from "@/lib/site";
+=======
+import { pageMeta, siteConfig, licensedStatesText, SMS_CONSENT_TEXT } from "@/lib/site";
+>>>>>>> d30ae55 (fix 2nd)
 
 export const metadata = pageMeta({
   title: "Privacy Policy",
@@ -46,13 +50,14 @@ const sections = [
     list: [
       "To provide and improve our services",
       "To contact you regarding your inquiries or transactions",
-      "To send SMS messages for updates, notifications, or marketing purposes (if consent is given)",
+      "To send SMS messages about your inquiry, only if you check the SMS consent box",
     ],
     note: "SMS messages are sent only if you check the SMS consent box on our contact form. Consent is not a condition of purchase. Message frequency may vary.",
   },
   {
     icon: Mail,
     title: "SMS Disclosure",
+<<<<<<< HEAD
     content: `By checking the SMS consent box and clicking "Send my message," you agree to One Nine Homes' Terms of Use and Privacy Policy. You consent to receive phone calls and SMS messages from One Nine Homes to provide updates on your loan progress and/or for marketing purposes. Message frequency depends on your activity. You may opt-out by texting "STOP". Message and data rates may apply. Reply "HELP" to receive help.`,
     list: [
       "Receive text messages and notifications from One Nine Homes.",
@@ -62,6 +67,10 @@ const sections = [
       'Help Information: Reply "HELP" to receive more information.',
       "Rates: Message and data rates may apply based on your mobile carrier.",
     ],
+=======
+    content: `SMS messages are sent only to people who check the SMS consent box on our contact form and click "Send my message." That box reads, word for word:`,
+    quote: SMS_CONSENT_TEXT,
+>>>>>>> d30ae55 (fix 2nd)
     termsLink: true,
   },
   {
@@ -170,6 +179,14 @@ export default function PrivacyPolicyPage() {
                       </ul>
                     )}
 
+<<<<<<< HEAD
+=======
+                    {"quote" in section && section.quote && (
+                      <blockquote className="rounded-lg border-l-4 border-primary bg-primary/5 p-4 text-foreground">
+                        &ldquo;{section.quote}&rdquo;
+                      </blockquote>
+                    )}
+>>>>>>> d30ae55 (fix 2nd)
                     {"termsLink" in section && section.termsLink && (
                       <p>
                         Read our{" "}
@@ -189,21 +206,21 @@ export default function PrivacyPolicyPage() {
                       <div className="mt-4 space-y-2 rounded-lg bg-muted p-4">
                         <a
                           href="tel:+19726083563"
-                          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                          className="flex min-h-8 items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
                         >
                           <Phone className="size-4 text-primary" />
                           Office: +1 (972) 608-3563
                         </a>
                         <a
                           href="mailto:rcorado@westcapitallending.com"
-                          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                          className="flex min-h-8 items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
                         >
                           <Mail className="size-4 text-primary" />
                           rcorado@westcapitallending.com
                         </a>
                         <a
                           href="mailto:info@raycorado.com"
-                          className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                          className="flex min-h-8 items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
                         >
                           <Mail className="size-4 text-primary" />
                           info@raycorado.com
