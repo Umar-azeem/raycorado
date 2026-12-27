@@ -508,11 +508,12 @@ export function programSteps(program: LoanProgram) {
 
 // ============================================================
 // TESTIMONIALS
-// Each quote is tagged with the product it was given about, so a refinance
-// quote never appears on a VA, ITIN, Non-QM, Construction or DSCR page.
+// A quote appears only on the program it is verified to be about.
+// `programs: []` keeps a quote on file without publishing it: add the slug(s)
+// once Chavi confirms the client's loan type.
 // Chavi to confirm written permission is on file for each named reviewer.
 // ============================================================
-type Testimonial = { name: string; text: string; programs: string[] | "any" };
+type Testimonial = { name: string; text: string; programs: string[] };
 
 const testimonials: Testimonial[] = [
   {
@@ -526,31 +527,17 @@ const testimonials: Testimonial[] = [
     programs: ["refinance"],
   },
   {
-    // Not product-specific, so it may appear on any program page.
+    // Loan type not verified, so not shown anywhere yet.
     name: "Ruben S. Salomon Lopez — Delivery Driver",
     text: "Everything was very professional. Thank you Mr. Corado!",
-    programs: "any",
+    programs: [],
   },
 ];
 
 export const TESTIMONIAL_DISCLOSURE =
   "Testimonials reflect the experience of individual clients and are not a guarantee of future results. Your experience may differ.";
 
-/**
- * Quotes about this program, or the general quote when there are none.
- * `general` lets the page label it, so it never reads as a review of a
- * product the client may not have used.
- */
-export function programTestimonials(program: LoanProgram): {
-  quotes: Testimonial[];
-  general: boolean;
-} {
-  const specific = testimonials.filter(
-    (t) => t.programs !== "any" && t.programs.includes(program.slug),
-  );
-  if (specific.length) return { quotes: specific, general: false };
-  return {
-    quotes: testimonials.filter((t) => t.programs === "any"),
-    general: true,
-  };
+/** Verified quotes for this program; empty when there are none. */
+export function programTestimonials(program: LoanProgram): Testimonial[] {
+  return testimonials.filter((t) => t.programs.includes(program.slug));
 }

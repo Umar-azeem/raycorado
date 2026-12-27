@@ -304,16 +304,21 @@ export default function ContactPage() {
               </div>
             ) : (
               <form className="contact-form relative" onSubmit={handleSubmit}>
-                {/* P1: honeypot, hidden from users */}
-                <div className="absolute left-[-9999px]" aria-hidden="true">
-                  <label>
-                    Company website
-                    <input
-                      name="company_website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-                  </label>
+                {/* Spam trap: people never see it, so anything typed here is a
+                    bot. Inline display:none hides it even before the CSS loads,
+                    keeps it out of the tab order and away from screen readers;
+                    the data-* flags stop password managers from filling it. No
+                    label, so nothing shows in text-only views either. */}
+                <div hidden inert aria-hidden="true" style={{ display: "none" }}>
+                  <input
+                    type="text"
+                    name="company_website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    data-1p-ignore=""
+                    data-lpignore="true"
+                    data-bwignore="true"
+                  />
                 </div>
 
                 <div className="grid gap-6 sm:grid-cols-2">

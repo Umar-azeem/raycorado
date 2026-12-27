@@ -10,22 +10,6 @@ import {
 } from "@/lib/site";
 import { SocialLinks } from "./SocialLinks";
 
-export function EqualHousingLogo({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 64 64"
-      role="img"
-      aria-label="Equal Housing Opportunity"
-      className={className}
-      fill="currentColor"
-    >
-      <path d="M32 4 2 22v6h6v32h48V28h6v-6L32 4Zm18 50H14V25.5L32 14l18 11.5V54Z" />
-      <rect x="20" y="30" width="24" height="5" />
-      <rect x="20" y="40" width="24" height="5" />
-    </svg>
-  );
-}
-
 const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
@@ -172,7 +156,14 @@ export function Footer() {
           </p>
           <p>{RATE_DISCLAIMER}</p>
           <p className="flex items-center gap-3 pt-1">
-            <EqualHousingLogo className="size-9 shrink-0 text-white" />
+            {/* HUD's own artwork (hud.gov/contactus/hudgraphics); don't recolor or crop */}
+            <Image
+              src="/img/equal-housing-opportunity.png"
+              alt="Equal Housing Opportunity logo"
+              width={492}
+              height={525}
+              className="h-20 w-auto shrink-0 bg-white p-1"
+            />
             <span className="font-semibold text-white">
               Equal Housing Opportunity
             </span>

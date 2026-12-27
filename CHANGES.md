@@ -1,6 +1,6 @@
 # Ray Corado / One Nine Homes: fix list changes (Dec 2026)
 
-> Latest pass: see "Third audit (Dec 27)" below. Where it differs from an earlier step, it wins.
+> Latest passes: see "Fourth audit" and "Third audit (Dec 27)" below. Where it differs from an earlier step, it wins.
 
 Every item from "Ray Corado website fix list for web developer" (Dec 11, 2026).
 Brand, contact and licensing facts now live in one file: `lib/site.ts`.
@@ -89,6 +89,11 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 - Loan Programs dropdown now opens on touch screens 1024 px and wider. Closed menus can't be reached by keyboard. Escape closes them.
 - 404 page no longer declares Home as its canonical URL. Legal-page links have 32 px tap areas.
 - Zillow: the link works and opens Ray's profile; now points straight to the final address.
+
+## Fourth audit (Dec 27)
+- Honeypot: now `display:none` inline, inert, unlabeled and ignored by password managers. It was already off-screen, but text-only readers and audit tools still listed "Company website". Browser and server checks unchanged.
+- Testimonials: the Ruben S. Salomon Lopez quote is off all 12 program pages because his loan type isn't verified. It stays on file in `app/data/loanPrograms.ts`. Refinance keeps its two refinance quotes and the disclosure.
+- Equal Housing Opportunity: the hand-drawn icon is replaced by HUD's own logo, `public/img/equal-housing-opportunity.png`, from hud.gov/contactus/hudgraphics.
 
 ## Still with Chavi
 1. Final Terms of Use text, for `lib/terms.ts`.

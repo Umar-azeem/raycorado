@@ -22,6 +22,7 @@ export const siteConfig = {
   phoneHref: "tel:+19726083563",
   smsHref: "sms:+19726083563",
   email: "rcorado@westcapitallending.com",
+  // Pending (Chavi): confirm this mailbox exists and is monitored. Keep until then.
   secondaryEmail: "info@raycorado.com",
 
   address: {

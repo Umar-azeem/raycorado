@@ -32,7 +32,7 @@ export default async function LoanProgramPage({
   if (!program) notFound();
 
   const steps = programSteps(program);
-  const { quotes, general } = programTestimonials(program);
+  const quotes = programTestimonials(program);
 
   return (
     <main className="pt-12">
@@ -148,22 +148,27 @@ export default async function LoanProgramPage({
       <section className="border-y border-border bg-primary px-5 py-16 text-primary-foreground lg:px-8 m-4 rounded-2xl">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            {general && (
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest">
-                General client feedback, not specific to {program.title}
-              </p>
-            )}
             {quotes.map((quote, i) => (
               <figure key={quote.name} className={i > 0 ? "mt-6" : undefined}>
                 <blockquote className="text-lg font-medium">&ldquo;{quote.text}&rdquo;</blockquote>
                 <figcaption className="mt-3 text-sm opacity-80">{quote.name}</figcaption>
               </figure>
             ))}
-            <span className="mt-3 block text-xs opacity-80">{TESTIMONIAL_DISCLOSURE}</span>
+            {quotes.length > 0 ? (
+              <span className="mt-3 block text-xs opacity-80">{TESTIMONIAL_DISCLOSURE}</span>
+            ) : (
+              <>
+                {/* Same wording as the home page call to action */}
+                <h2 className="text-lg font-medium">Ready to start your journey?</h2>
+                <p className="mt-3 text-sm opacity-80">
+                  Let us help you navigate the mortgage process with confidence.
+                </p>
+              </>
+            )}
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 self-start rounded-full bg-primary-foreground px-4 py-2 font-semibold text-primary transition hover:opacity-90"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-primary-foreground px-4 py-2 font-semibold text-primary transition hover:opacity-90"
           >
             Start a conversation <ArrowRight className="size-4" />
           </Link>
