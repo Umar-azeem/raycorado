@@ -28,7 +28,7 @@ export function LegalPage({
         </div>
       </section>
       <section className="mx-auto max-w-4xl px-5 py-14 lg:px-8 lg:py-20">
-        <div className="space-y-8 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground shadow-lg sm:p-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_a]:text-primary [&_a]:underline">
+        <div className="space-y-8 rounded-2xl border border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground shadow-lg sm:p-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_a]:text-primary [&_a]:py-2.5 [&_a]:underline">
           {children}
         </div>
         <div className="mt-10 text-center">

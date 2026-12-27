@@ -536,10 +536,21 @@ const testimonials: Testimonial[] = [
 export const TESTIMONIAL_DISCLOSURE =
   "Testimonials reflect the experience of individual clients and are not a guarantee of future results. Your experience may differ.";
 
-export function programTestimonial(program: LoanProgram): Testimonial {
+/**
+ * Quotes about this program, or the general quote when there are none.
+ * `general` lets the page label it, so it never reads as a review of a
+ * product the client may not have used.
+ */
+export function programTestimonials(program: LoanProgram): {
+  quotes: Testimonial[];
+  general: boolean;
+} {
   const specific = testimonials.filter(
     (t) => t.programs !== "any" && t.programs.includes(program.slug),
   );
-  if (specific.length) return specific[0];
-  return testimonials.find((t) => t.programs === "any")!;
+  if (specific.length) return { quotes: specific, general: false };
+  return {
+    quotes: testimonials.filter((t) => t.programs === "any"),
+    general: true,
+  };
 }

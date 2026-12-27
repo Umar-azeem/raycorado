@@ -1,6 +1,11 @@
 import Link from "next/link";
 
-export const metadata = { title: "Page not found" };
+export const metadata = {
+  title: "Page not found",
+  // Don't inherit the home page's canonical and share URL.
+  alternates: { canonical: null },
+  openGraph: null,
+};
 
 export default function NotFound() {
   return (

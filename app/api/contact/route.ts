@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { validateContact } from "@/lib/contact";
 
 // Contact form handler.
 // Sends each submission by email through Resend (https://resend.com).
@@ -33,6 +34,7 @@ export async function POST(req: Request) {
   let body: Payload;
   try {
     body = await req.json();
+    if (!body || typeof body !== "object") throw new Error("not an object");
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
@@ -52,13 +54,9 @@ export async function POST(req: Request) {
     smsConsent: body.smsConsent === true,
   };
 
-  const missing = (["firstName", "lastName", "email", "phone", "intent", "message"] as const)
-    .filter((k) => !data[k]);
-  if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return NextResponse.json(
-      { error: "Please complete all required fields." },
-      { status: 422 },
-    );
+  const problem = validateContact(data);
+  if (problem) {
+    return NextResponse.json({ error: problem }, { status: 422 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -86,21 +84,27 @@ export async function POST(req: Request) {
     )
     .join("")}</table>`;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: data.email,
-      subject: `New website inquiry: ${data.firstName} ${data.lastName} (${data.intent})`,
-      text,
-      html,
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: data.email,
+        subject: `New website inquiry: ${data.firstName} ${data.lastName} (${data.intent})`,
+        text,
+        html,
+      }),
+    });
+  } catch (err) {
+    console.error("[contact] could not reach Resend", err);
+    return NextResponse.json({ error: "Could not send" }, { status: 502 });
+  }
 
   if (!res.ok) {
     console.error("[contact] Resend error", res.status, await res.text());

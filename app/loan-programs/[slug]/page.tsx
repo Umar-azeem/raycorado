@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, ChevronRight, Home } from "lucide-react";
 import {
-  loanSlugs, getLoanProgram, programSteps, programTestimonial, TESTIMONIAL_DISCLOSURE,
+  loanSlugs, getLoanProgram, programSteps, programTestimonials, TESTIMONIAL_DISCLOSURE,
 } from "@/app/data/loanPrograms";
 import { pageMeta, siteConfig } from "@/lib/site";
 
@@ -32,7 +32,7 @@ export default async function LoanProgramPage({
   if (!program) notFound();
 
   const steps = programSteps(program);
-  const testimonial = programTestimonial(program);
+  const { quotes, general } = programTestimonials(program);
 
   return (
     <main className="pt-12">
@@ -148,8 +148,17 @@ export default async function LoanProgramPage({
       <section className="border-y border-border bg-primary px-5 py-16 text-primary-foreground lg:px-8 m-4 rounded-2xl">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-lg font-medium">&ldquo;{testimonial.text}&rdquo;</p>
-            <span className="mt-3 block text-sm opacity-80">{testimonial.name}</span>
+            {general && (
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest">
+                General client feedback, not specific to {program.title}
+              </p>
+            )}
+            {quotes.map((quote, i) => (
+              <figure key={quote.name} className={i > 0 ? "mt-6" : undefined}>
+                <blockquote className="text-lg font-medium">&ldquo;{quote.text}&rdquo;</blockquote>
+                <figcaption className="mt-3 text-sm opacity-80">{quote.name}</figcaption>
+              </figure>
+            ))}
             <span className="mt-3 block text-xs opacity-80">{TESTIMONIAL_DISCLOSURE}</span>
           </div>
           <Link

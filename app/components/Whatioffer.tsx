@@ -34,6 +34,7 @@ const portfolioSlides = [
       "Free consultation — +1 (972) 608-3563",
     ],
     image: "/img/hero.png",
+    imageAlt: "Model house and keys on a table while two people shake hands",
   },
   {
     id: 2,
@@ -48,6 +49,7 @@ const portfolioSlides = [
       "Clear timelines and regular updates",
     ],
     image: "/img/home.jpg",
+    imageAlt: "Modern white two-story homes with large windows",
   },
   {
     id: 3,
@@ -62,6 +64,7 @@ const portfolioSlides = [
       "04 — Close and get your keys",
     ],
     image: "/img/we.jpg",
+    imageAlt: "Smiling family of four sitting together on a sofa",
   },
   {
     id: 4,
@@ -76,6 +79,7 @@ const portfolioSlides = [
       "Small Business, Baby & Adoption — grow your family",
     ],
     image: "/img/tes3.jpg",
+    imageAlt: "Bright open-plan office with desks and chairs",
   },
 ];
 
@@ -186,7 +190,7 @@ const WhatIOffer = () => {
                       <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden shadow-xl">
                         <Image
                           src={slide.image}
-                          alt={slide.title}
+                          alt={slide.imageAlt}
                           fill
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover"

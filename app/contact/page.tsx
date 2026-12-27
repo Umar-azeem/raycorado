@@ -1,12 +1,9 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useEffect, useRef, useState, FormEvent } from "react";
 import Link from "next/link";
-<<<<<<< HEAD
-import { siteConfig, licensedStatesText } from "@/lib/site";
-=======
 import { siteConfig, licensedStatesText, SMS_CONSENT_TEXT } from "@/lib/site";
->>>>>>> d30ae55 (fix 2nd)
+import { validateContact } from "@/lib/contact";
 import { SocialLinks } from "@/components/SocialLinks";
 import {
   Mail,
@@ -27,6 +24,15 @@ const OFFICE_PHONE = siteConfig.phone;
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  // true when the visitor's own email app was opened instead of the form sending
+  const [viaEmailApp, setViaEmailApp] = useState(false);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+
+  // The confirmation is much shorter than the form, so without this it appears
+  // above the visible area and the visitor sees an empty card.
+  useEffect(() => {
+    if (sent) confirmationRef.current?.scrollIntoView({ block: "center" });
+  }, [sent]);
   const [error, setError] = useState<string | null>(null);
   // P0: SMS consent is a separate, explicit checkbox — not implied by submitting
   const [smsConsent, setSmsConsent] = useState(false);
@@ -35,6 +41,7 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
     setError(null);
+    setViaEmailApp(false);
 
     const form = e.currentTarget;
     const formData = new FormData(form);
@@ -56,6 +63,13 @@ export default function ContactPage() {
       smsConsent, // explicit boolean, validated server-side
     };
 
+    const problem = validateContact(payload);
+    if (problem) {
+      setError(problem);
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -73,6 +87,8 @@ export default function ContactPage() {
           `Name: ${payload.firstName} ${payload.lastName}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nExploring: ${payload.intent}\nSMS consent: ${smsConsent ? "Yes" : "No"}\n\n${payload.message}`,
         );
         window.location.href = `mailto:${PRIMARY_EMAIL}?subject=${subject}&body=${body}`;
+        // Nothing has been delivered yet, so never show "Message sent" here.
+        setViaEmailApp(true);
         setSent(true);
         form.reset();
         setSmsConsent(false);
@@ -224,11 +240,7 @@ export default function ContactPage() {
 
             <div className="mt-10">
               <p className="text-sm font-medium text-muted-foreground mb-4">
-<<<<<<< HEAD
-                Connect with us
-=======
                 Follow us
->>>>>>> d30ae55 (fix 2nd)
               </p>
               <SocialLinks />
             </div>
@@ -248,19 +260,40 @@ export default function ContactPage() {
           {/* Form */}
           <div className="rounded-3xl border border-border bg-card/80 backdrop-blur-sm p-6 sm:p-10 shadow-2xl">
             {sent ? (
-              <div className="flex flex-col items-center text-center py-8">
+              <div ref={confirmationRef} role="status" className="flex flex-col items-center text-center py-8">
                 <div className="w-14 h-14 rounded-full bg-green-500/10 flex items-center justify-center mb-6">
-                  <Check size={28} className="text-green-500" />
+                  {viaEmailApp ? (
+                    <Mail size={28} className="text-primary" />
+                  ) : (
+                    <Check size={28} className="text-green-500" />
+                  )}
                 </div>
                 <span className="font-mono text-xs uppercase tracking-[.25em] text-primary">
-                  Message sent
+                  {viaEmailApp ? "One more step" : "Message sent"}
                 </span>
                 <h3 className="mt-4 text-2xl font-semibold tracking-[-.05em]">
-                  Thanks for reaching out.
+                  {viaEmailApp
+                    ? "Please press send in your email app."
+                    : "Thanks for reaching out."}
                 </h3>
                 <p className="mt-3 max-w-sm text-muted-foreground">
-                  We received your message and will be in touch soon to continue
-                  the conversation.
+                  {viaEmailApp ? (
+                    <>
+                      We opened your email app with your message filled in. It
+                      isn&apos;t sent until you press send. If nothing opened,
+                      call{" "}
+                      <a href={siteConfig.phoneHref} className="text-primary underline">
+                        {OFFICE_PHONE}
+                      </a>{" "}
+                      or email{" "}
+                      <a href={`mailto:${PRIMARY_EMAIL}`} className="text-primary underline">
+                        {PRIMARY_EMAIL}
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    "We received your message and will be in touch soon to continue the conversation."
+                  )}
                 </p>
                 <button
                   className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground hover:brightness-110 transition-all"
@@ -376,19 +409,12 @@ export default function ContactPage() {
                     className="mt-0.5 size-5 shrink-0 rounded border-input accent-primary"
                   />
                   <span>
-<<<<<<< HEAD
-                    I agree to receive SMS text messages from One Nine Homes
-                    about my inquiry. Message frequency varies. Message &amp;
-                    data rates may apply. Reply STOP to opt out or HELP for
-                    help. Consent is not a condition of purchase. See our{" "}
-=======
                     {SMS_CONSENT_TEXT} See our{" "}
->>>>>>> d30ae55 (fix 2nd)
-                    <Link href="/privacy-policy" className="text-primary underline">
+                    <Link href="/privacy-policy" className="py-2.5 text-primary underline">
                       Privacy Policy
                     </Link>{" "}
                     and{" "}
-                    <Link href="/terms-of-use" className="text-primary underline">
+                    <Link href="/terms-of-use" className="py-2.5 text-primary underline">
                       Terms of Use
                     </Link>
                     .
@@ -396,7 +422,7 @@ export default function ContactPage() {
                 </label>
 
                 {error && (
-                  <p className="mt-4 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-600">
+                  <p role="alert" className="mt-4 rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-600">
                     {error}
                   </p>
                 )}

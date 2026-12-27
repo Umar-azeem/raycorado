@@ -48,7 +48,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/raycorado/",
     instagram: "https://www.instagram.com/raycorado/",
     youtube: "https://www.youtube.com/@raycorado/featured",
-    zillow: "https://www.zillow.com/profile/raycorado",
+    zillow: "https://www.zillow.com/lender-profile/raycorado/",
   },
 
   award: {
@@ -111,12 +111,9 @@ export function pageMeta({
 }
 
 export const LOGO_ALT = "One Nine Homes, Ray Corado, Mortgage Advisor";
-<<<<<<< HEAD
-=======
 
 // One SMS consent statement, rendered word-for-word on the Contact form
 // checkbox, in the Privacy Policy and on the Terms of Use page.
 // Pending compliance approval (see CHANGES.md). Change it here only.
 export const SMS_CONSENT_TEXT =
   "I agree to receive SMS text messages from One Nine Homes about my inquiry. Message frequency varies. Message & data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.";
->>>>>>> d30ae55 (fix 2nd)

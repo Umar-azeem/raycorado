@@ -83,8 +83,11 @@ export function Navbar() {
 
             <div
               className="relative"
-              onMouseEnter={() => setLoanDrop(true)}
-              onMouseLeave={() => setLoanDrop(false)}
+              // Mouse only: on touch, "enter" fires just before the tap's click
+              // and the two would cancel out, so the menu never opened.
+              onPointerEnter={(e) => e.pointerType === "mouse" && setLoanDrop(true)}
+              onPointerLeave={(e) => e.pointerType === "mouse" && setLoanDrop(false)}
+              onKeyDown={(e) => e.key === "Escape" && setLoanDrop(false)}
             >
               <button
                 type="button"
@@ -104,6 +107,7 @@ export function Navbar() {
               </button>
 
               <div
+                inert={!loanDrop}
                 className={`absolute right-0 top-full w-[34rem] pt-4 transition-opacity ${
                   loanDrop
                     ? "pointer-events-auto opacity-100"

@@ -6,9 +6,6 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
 const finalDomainLive = siteUrl !== "" && !siteUrl.includes("vercel.app");
 
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     unoptimized: true,
   },

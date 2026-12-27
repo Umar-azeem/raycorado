@@ -61,18 +61,6 @@ export default function DisclosuresPage() {
           department&rsquo;s website at www.sml.texas.gov.
         </p>
       </section>
-<<<<<<< HEAD
-      <section>
-        <h2>Rates and testimonials</h2>
-        <p className="mt-3">
-          Rates and payments shown on this site are examples only, are not an
-          offer of credit, and may change or not be available at commitment or
-          closing. Testimonials reflect the experience of individual clients and
-          are not a guarantee of future results; your experience may differ.
-        </p>
-      </section>
-=======
->>>>>>> d30ae55 (fix 2nd)
     </LegalPage>
   );
 }

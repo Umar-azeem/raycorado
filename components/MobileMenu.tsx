@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Phone,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loanPrograms } from "@/app/data/loanPrograms";
 import { LOGO_ALT, siteConfig } from "@/lib/site";
 
@@ -26,6 +26,18 @@ export function MobileMenu({
 }) {
   const [loanOpen, setLoanOpen] = useState(false);
 
+  // While open: Escape closes the menu and the page behind it doesn't scroll.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open, onClose]);
+
   return (
     <>
       <div
@@ -35,11 +47,13 @@ export function MobileMenu({
       />
       <aside
         aria-label="Mobile navigation"
+        inert={!open}
         className={`fixed inset-y-0 left-0 z-50 flex w-[min(84vw,22rem)] flex-col overflow-y-auto bg-background p-6 shadow-2xl transition-transform duration-300 lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between">
           <Link
             href="/"
+            onClick={onClose}
             className="flex items-center gap-3 text-sm font-bold tracking-widest"
           >
             <Image
@@ -83,6 +97,7 @@ export function MobileMenu({
           <div>
             <button
               type="button"
+              aria-expanded={loanOpen}
               onClick={() => setLoanOpen((v) => !v)}
               className="flex w-full items-center justify-between rounded-xl px-2 py-3 hover:bg-muted"
             >
@@ -96,6 +111,7 @@ export function MobileMenu({
             </button>
 
             <div
+              inert={!loanOpen}
               className={`grid overflow-hidden transition-all duration-300 ${
                 loanOpen
                   ? "grid-rows-[1fr] opacity-100"

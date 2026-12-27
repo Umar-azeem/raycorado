@@ -13,11 +13,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { MapPin } from "lucide-react";
-<<<<<<< HEAD
-import { pageMeta, siteConfig, licensedStatesText } from "@/lib/site";
-=======
 import { pageMeta, siteConfig, licensedStatesText, SMS_CONSENT_TEXT } from "@/lib/site";
->>>>>>> d30ae55 (fix 2nd)
 
 export const metadata = pageMeta({
   title: "Privacy Policy",
@@ -57,20 +53,8 @@ const sections = [
   {
     icon: Mail,
     title: "SMS Disclosure",
-<<<<<<< HEAD
-    content: `By checking the SMS consent box and clicking "Send my message," you agree to One Nine Homes' Terms of Use and Privacy Policy. You consent to receive phone calls and SMS messages from One Nine Homes to provide updates on your loan progress and/or for marketing purposes. Message frequency depends on your activity. You may opt-out by texting "STOP". Message and data rates may apply. Reply "HELP" to receive help.`,
-    list: [
-      "Receive text messages and notifications from One Nine Homes.",
-      "Allow us to use your information in compliance with this Privacy Policy.",
-      "Message Frequency: Message frequency depends on your activity.",
-      'Opt-Out Instructions: Reply "STOP" to any text message to unsubscribe from future messaging.',
-      'Help Information: Reply "HELP" to receive more information.',
-      "Rates: Message and data rates may apply based on your mobile carrier.",
-    ],
-=======
     content: `SMS messages are sent only to people who check the SMS consent box on our contact form and click "Send my message." That box reads, word for word:`,
     quote: SMS_CONSENT_TEXT,
->>>>>>> d30ae55 (fix 2nd)
     termsLink: true,
   },
   {
@@ -179,18 +163,15 @@ export default function PrivacyPolicyPage() {
                       </ul>
                     )}
 
-<<<<<<< HEAD
-=======
                     {"quote" in section && section.quote && (
                       <blockquote className="rounded-lg border-l-4 border-primary bg-primary/5 p-4 text-foreground">
                         &ldquo;{section.quote}&rdquo;
                       </blockquote>
                     )}
->>>>>>> d30ae55 (fix 2nd)
                     {"termsLink" in section && section.termsLink && (
                       <p>
                         Read our{" "}
-                        <Link href="/terms-of-use" className="text-primary underline">
+                        <Link href="/terms-of-use" className="py-2.5 text-primary underline">
                           Terms of Use
                         </Link>
                         .

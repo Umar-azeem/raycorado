@@ -7,7 +7,16 @@ import { BarChart3, Check, ArrowRight } from "lucide-react";
 
 const RATE_MIN = 1;
 const RATE_MAX = 15;
-const clampRate = (v: number) => Math.min(RATE_MAX, Math.max(RATE_MIN, v));
+const isValidRate = (v: number) => v >= RATE_MIN && v <= RATE_MAX;
+
+// VA funding fee, purchase loans (percent of the loan amount).
+// Source: va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs
+// Checked December 2026. Shown for information; never added to the payment.
+function vaFundingFeePct(downPct: number) {
+  if (downPct >= 0.1) return { first: 1.25, later: 1.25 };
+  if (downPct >= 0.05) return { first: 1.5, later: 1.5 };
+  return { first: 2.15, later: 3.3 };
+}
 
 function calcMonthlyPI(principal: number, annualRatePct: number, years: number) {
   const r = annualRatePct / 100 / 12;
@@ -135,9 +144,11 @@ export default function MortgageCalculator() {
 
   const clampedDown = Math.min(down, price);
   const principal = Math.max(price - clampedDown, 0);
+  const rateInvalid = !isValidRate(parseFloat(rateInput));
   const monthly = useMemo(() => calcMonthlyPI(principal, rate, years), [principal, rate, years]);
 
   const downPct = price > 0 ? clampedDown / price : 0;
+  const vaFee = vaFundingFeePct(downPct);
   const pmiApplies = !veteran && downPct < 0.2 && principal > 0;
   const pmiMonthly = pmiApplies ? (principal * 0.006) / 12 : 0;
 
@@ -179,7 +190,7 @@ export default function MortgageCalculator() {
             step={5000}
             value={price}
             onChange={(e) => setPrice(+e.target.value)}
-            className="w-full h-1.5 rounded-full bg-[#e2e7f1] accent-[#6507E9 cursor-pointer"
+            className="block w-full h-8 -my-2 accent-[#6507E9] cursor-pointer"
           />
         </label>
 
@@ -195,7 +206,7 @@ export default function MortgageCalculator() {
             step={5000}
             value={clampedDown}
             onChange={(e) => setDown(+e.target.value)}
-            className="w-full h-1.5 rounded-full bg-[#e2e7f1] accent-[#6507E9] cursor-pointer"
+            className="block w-full h-8 -my-2 accent-[#6507E9] cursor-pointer"
           />
         </label>
 
@@ -215,9 +226,10 @@ export default function MortgageCalculator() {
               onChange={(e) => {
                 setRateInput(e.target.value);
                 const v = parseFloat(e.target.value);
-                if (!Number.isNaN(v)) setRate(clampRate(v));
+                if (isValidRate(v)) setRate(v);
               }}
               onBlur={() => setRateInput(String(rate))}
+              aria-invalid={rateInvalid}
               aria-describedby="rate-help"
               className="w-full mt-2 px-3 py-2.5 rounded-[10px] border border-[#e2e7f1] bg-[#f5f7fb] font-mono text-sm text-[#14213d] focus:outline-none focus:ring-2 focus:ring-[#0b7c8c] focus:bg-white"
             />
@@ -236,12 +248,18 @@ export default function MortgageCalculator() {
             </select>
           </label>
         </div>
-        <p id="rate-help" className="text-[11.5px] text-[#6b7690]">
+        <p
+          id="rate-help"
+          aria-live="polite"
+          className={`text-[11.5px] ${rateInvalid ? "font-semibold text-red-700" : "text-[#6b7690]"}`}
+        >
           Enter a rate between {RATE_MIN}% and {RATE_MAX}%.
+          {rateInvalid && ` The estimate is still using ${rate}%.`}
         </p>
 
         <button
           type="button"
+          aria-pressed={veteran}
           onClick={() => setVeteran((v) => !v)}
           className={`w-full flex items-center gap-2.5 mt-4.5 px-3.5 py-3 rounded-xl border text-[13.5px] font-semibold transition-colors ${
             veteran
@@ -263,6 +281,16 @@ export default function MortgageCalculator() {
           <p className="text-[12.5px] text-[#6b7690] leading-relaxed mt-2.5 pl-0.5">
             VA loans typically allow 0% down and have no monthly mortgage insurance, so this estimate removes it.
             The one-time VA funding fee is not included.
+            {principal > 0 && (
+              <>
+                {" "}
+                Estimated fee at this down payment:{" "}
+                {vaFee.first === vaFee.later
+                  ? `${fmt((principal * vaFee.first) / 100)} (${vaFee.first}% of the loan)`
+                  : `${fmt((principal * vaFee.first) / 100)} (${vaFee.first}%) for first use, or ${fmt((principal * vaFee.later) / 100)} (${vaFee.later}%) after first use`}
+                . Some veterans are exempt.
+              </>
+            )}
           </p>
         )}
       </div>

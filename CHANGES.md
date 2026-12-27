@@ -1,5 +1,7 @@
 # Ray Corado / One Nine Homes: fix list changes (Dec 2026)
 
+> Latest pass: see "Third audit (Dec 27)" below. Where it differs from an earlier step, it wins.
+
 Every item from "Ray Corado website fix list for web developer" (Dec 11, 2026).
 Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 
@@ -20,13 +22,8 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 - Crawled all 20 pages: zero 404s.
 
 ## Step 4: Compliance
-<<<<<<< HEAD
-- New /terms-of-use page. **It is a draft: Chavi / West Capital Lending to supply or approve the final text.** It is linked in the footer and beside the SMS checkbox.
-- The SMS consent now says "One Nine Homes" on both the form and the Privacy Policy. The policy now refers to the "Send my message" button.
-=======
 - /terms-of-use page, linked in the footer and beside the SMS checkbox. **It contains no developer-written legal text.** It shows only the SMS consent statement and the licensing lines already on the site. Paste the approved Terms text into `lib/terms.ts` (`TERMS_OF_USE_SECTIONS`) and it appears on the page.
 - SMS consent: one statement, `SMS_CONSENT_TEXT` in `lib/site.ts`, appears word for word on the Contact checkbox, in the Privacy Policy and on the Terms page. **This narrows the old Privacy Policy wording.** That wording also covered phone calls and marketing, which the checkbox never asked for. If compliance wants calls or marketing included, change `SMS_CONSENT_TEXT` and all three places update. The policy now refers to the "Send my message" button.
->>>>>>> d30ae55 (fix 2nd)
 - Every page footer: Ray Corado NMLS #1848722 with the 11 states, West Capital Lending NMLS #1566096, "Powered by West Capital Lending", the NMLS Consumer Access link, the Equal Housing Opportunity logo and a rate disclaimer.
 - "Low Rates", "Lowest Interest" and "Fast Approval Process" are now "Competitive rates", "Clear timelines" and "Organized approval process".
 
@@ -73,10 +70,6 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 - About bio: added "Named a D Magazine Best Mortgage Professional in 2026."
 - The badge is unlinked until D Magazine's usage terms are confirmed.
 
-<<<<<<< HEAD
-## Still with Chavi
-1. Final Terms of Use text.
-=======
 ## Second audit (Dec 15)
 - 77 automated checks run against the production build: all pass. They cover every route, links, metadata, robots, sitemap, favicon, the form, the calculator, the award and mobile at 375 and 768 px.
 - Fixed in this pass:
@@ -84,21 +77,29 @@ Brand, contact and licensing facts now live in one file: `lib/site.ts`.
   - Developer-drafted Terms of Use and Disclosures text removed.
   - Contact page: the second "Connect with us" is now "Follow us".
   - Privacy contact links enlarged to the 32 px minimum.
-- External links: the Zillow URL (zillow.com/profile/raycorado) opens Zillow's generic lender directory, not Ray's profile. Chavi needs to send the correct profile URL. Facebook, Instagram, LinkedIn and NMLS Consumer Access block automated checks, so click them by hand.
+- External links: Facebook, Instagram, LinkedIn and NMLS Consumer Access block automated checks, so click them by hand.
+
+## Third audit (Dec 27)
+- **Resolved the Git merge conflicts committed in `60d43d4`** (6 files). That commit could not build, so the live site was still the previous one. The "fix 2nd" side was kept.
+- `next.config.mjs` no longer ignores TypeScript errors; a broken commit now fails the build.
+- Contact form: shared validation in `lib/contact.ts` for the browser and the server (blank fields, email, phone). When email delivery isn't configured the visitor is told to press send in their email app, instead of "Message sent". The confirmation scrolls into view.
+- Testimonials: both refinance quotes now show on the Refinance page. The general quote is labeled as not specific to the loan program.
+- Calculator: rates outside 1-15% are refused with a message instead of silently changed. VA mode shows an estimated funding fee (va.gov rates, checked December 2026); it is not added to the payment. Slider touch area is 32 px.
+- Home: replaced `ani.png`, which has "Low rates / Fast approval" drawn into it. Slider and section images have descriptive alt text.
+- Loan Programs dropdown now opens on touch screens 1024 px and wider. Closed menus can't be reached by keyboard. Escape closes them.
+- 404 page no longer declares Home as its canonical URL. Legal-page links have 32 px tap areas.
+- Zillow: the link works and opens Ray's profile; now points straight to the final address.
 
 ## Still with Chavi
 1. Final Terms of Use text, for `lib/terms.ts`.
->>>>>>> d30ae55 (fix 2nd)
-2. Which Texas notice version applies (company or banker).
+2. Texas notice: West Capital Lending's licensing page lists a Texas SML "Mortgage Company License", which points to the company version (7 TAC 56.200(c)). Compliance to confirm, and to compare the wording with SML's current form (updated December 6, 2024).
 3. The award footnote wording.
 4. Written permission for each testimonial.
 5. Whether info@raycorado.com is monitored. It is still shown.
 6. Rename the Facebook page / URL to One Nine Homes, then update `social.facebook` in `lib/site.ts`.
 7. Confirm "Background in financial analysis & accounting". It was kept.
 8. Resend keys, so test submissions reach Chavi.
-<<<<<<< HEAD
-=======
 9. Approve the SMS consent text, and decide whether calls or marketing should be included.
 10. Approve the developer-written disclosure lines the fix list asked for without giving wording: the rate disclaimer and the testimonial disclosure.
-11. Correct Zillow profile URL.
->>>>>>> d30ae55 (fix 2nd)
+11. Licensed states: this site says 11; the description on Ray's West Capital Lending page says 7. Check NMLS Consumer Access.
+12. The "Schedule" button on Contact opens the loan application. Supply a booking link if there is one.
