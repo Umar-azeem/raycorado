@@ -9,3 +9,8 @@ export const TERMS_OF_USE_SECTIONS: { heading: string; body: string[] }[] = [
 
 // Date the approved text was published, e.g. "January 5, 2027".
 export const TERMS_OF_USE_UPDATED = "";
+
+// Spanish version of the approved text, same order. While this is empty the
+// Spanish page shows the English sections above, so nothing legal goes missing.
+export const TERMS_OF_USE_SECTIONS_ES: typeof TERMS_OF_USE_SECTIONS = [];
+export const TERMS_OF_USE_UPDATED_ES = "";

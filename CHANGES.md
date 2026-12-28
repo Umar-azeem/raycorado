@@ -5,6 +5,18 @@
 Every item from "Ray Corado website fix list for web developer" (Dec 11, 2026).
 Brand, contact and licensing facts now live in one file: `lib/site.ts`.
 
+## English / Spanish (Dec 28)
+- **URLs:** English pages keep their addresses. Spanish pages are the same address under `/es` (`/es/about`). `/en/...` redirects to the English address. Page files moved to `app/[lang]`; `next.config.mjs` maps the English URLs onto them.
+- **Text:** `lib/i18n/en.ts` and `lib/i18n/es.ts` hold the same keys; the build fails if a Spanish entry is missing. Loan programs: `app/data/loanPrograms.ts` and `loanPrograms.es.ts`. Brand facts stay in `lib/site.ts`.
+- **Changing wording:** change the English and the Spanish entry together, above all `SMS_CONSENT_TEXT` and `RATE_DISCLAIMER`.
+- **New loan program:** add its slug to both loan program files.
+- **Terms of Use:** when the approved text arrives, fill both `TERMS_OF_USE_SECTIONS` and `TERMS_OF_USE_SECTIONS_ES`. Until the Spanish one is filled, the Spanish page shows the English text.
+- **Remembering the choice:** the switcher sets one first-party cookie, `site_lang`. A visitor who chose Spanish is sent to `/es` when opening an English address. Visitors without the cookie, and search engines, are never redirected.
+- **Switching** keeps scroll position, calculator values and typed form fields. SMS consent is not carried over: it has to be given for the wording shown.
+- **Leads:** the "Exploring" value still arrives in English; the email setup is unchanged.
+- **SEO:** each page has its own title, description, canonical and hreflang (en, es, x-default) in both languages; the sitemap lists 40 URLs.
+- **For compliance to approve:** all Spanish legal text, especially the SMS consent, the Texas notice (our translation, not an SML text), the award lines and the two translated testimonials (marked as translated).
+
 ## Step 1: Placeholders and contact info
 - Removed "(confirm hours with compliance before publish)". The hours are unchanged.
 - Changed the address everywhere to 5201 Tennyson Pkwy, Ste 160, Plano, TX 75024.

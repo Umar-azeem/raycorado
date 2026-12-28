@@ -1,28 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import type { Dictionary } from "@/lib/i18n";
 import { Plus, Minus } from "lucide-react";
 
-const faqs = [
-  [
-    "How much home can I afford?",
-    "Your comfort zone depends on income, debts, down payment, credit, taxes, insurance, and your goals. We look at the full picture before recommending a path.",
-  ],
-  [
-    "How much should I put down?",
-    "There is no one-size-fits-all answer. Some programs allow a lower down payment, while putting more down can reduce your monthly payment or mortgage insurance.",
-  ],
-  [
-    "Will checking rates hurt my credit?",
-    "A conversation and a rough estimate do not require a hard credit inquiry. If you decide to move forward, we will explain every step before it happens.",
-  ],
-  [
-    "How long does the process take?",
-    "Every loan is different, but our team keeps the process organized with clear milestones and proactive communication from application through closing.",
-  ],
-];
-
-function Faq() {
+function Faq({ t }: { t: Dictionary["home"]["faq"] }) {
   const [active, setActive] = useState<number | null>(0);
 
   return (
@@ -31,20 +13,19 @@ function Faq() {
         {/* Left Side */}
         <div>
           <p className="font-mono text-xs uppercase tracking-[.25em] text-primary">
-            Good questions welcome
+            {t.eyebrow}
           </p>
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Let's clear things up.
+            {t.title}
           </h2>
           <p className="mt-5 text-md font-semibold tracking-tight sm:text-lg">
-            Still wondering? That's what we're here for. Reach out and we'll talk
-            it through.
+            {t.body}
           </p>
         </div>
 
         {/* Right Side - FAQ Accordion */}
         <div className="space-y-2">
-          {faqs.map(([question, answer], i) => (
+          {t.items.map(({ q: question, a: answer }, i) => (
             <div
               key={question}
               className="rounded-2xl border border-border bg-card/50 transition-all hover:border-primary/30"

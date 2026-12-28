@@ -2,8 +2,10 @@ import { Sparkles, TrendingUp, Home, Shield } from "lucide-react";
 import { Button } from "./Button";
 import Image from "next/image";
 import { siteConfig } from "@/lib/site";
+import { localizePath, type Dictionary, type Lang } from "@/lib/i18n";
+import { rich } from "@/lib/i18n/rich";
 
-export function Hero() {
+export function Hero({ lang, t }: { lang: Lang; t: Dictionary }) {
   return (
     <section className="grid-pattern relative overflow-hidden pt-6 lg:pt-10">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-[1.08fr_.92fr] lg:items-center lg:px-8 lg:pb-32">
@@ -38,7 +40,7 @@ export function Hero() {
               <div className="relative h-40 w-80 overflow-hidden rounded-full border-4 border-primary/20 shadow-xl shadow-primary/25 transition-transform duration-500 ease-out group-hover:scale-105">
                 <Image
                   src="/img/ray.png"
-                  alt="Ray Corado, Branch Manager and Loan Originator at One Nine Homes"
+                  alt={t.about.heroPortraitAlt}
                   fill
                   sizes="(max-width: 768px) 80vw, 320px"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
@@ -52,8 +54,9 @@ export function Hero() {
         </div>
 
         <h1 className="max-w-3xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.06em] sm:text-6xl lg:text-7xl">
-          Your trusted partner in{" "}
-          <span className="text-primary">home financing.</span>
+          {rich(t.about.heroTitle, {
+            hl: (c) => <span className="text-primary">{c}</span>,
+          })}
         </h1>
 
         <div className="mt-10 flex flex-wrap gap-3">
@@ -62,14 +65,14 @@ export function Hero() {
             rel="noopener noreferrer"
             href={siteConfig.applyUrl}
           >
-            Apply Now
+            {t.common.applyNow}
           </Button>
-          <Button href="/loan-programs" variant="outline">
-            View Loan Programs
+          <Button href={localizePath("/loan-programs", lang)} variant="outline">
+            {t.common.viewLoanPrograms}
           </Button>
         </div>
 
       </div>
     </section>
   );
-}
+}

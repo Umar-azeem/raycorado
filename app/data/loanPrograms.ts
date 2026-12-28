@@ -1,4 +1,8 @@
 // app/data/loanPrograms.ts
+// Spanish text for the same programs: loanPrograms.es.ts
+
+import type { Lang } from "@/lib/i18n/config";
+import { loanProgramsEs, testimonialsEs } from "./loanPrograms.es";
 
 export type LoanCategory = "buy" | "refinance" | "investor" | "specialty";
 
@@ -440,8 +444,18 @@ export const loanSlugs = loanPrograms
   .filter((p) => p.active)
   .map((p) => ({ slug: p.slug }));
 
-export function getLoanProgram(slug: string) {
-  return loanPrograms.find((p) => p.slug === slug);
+/** All programs with their visitor-facing text in the given language. */
+export function getLoanPrograms(lang: Lang): LoanProgram[] {
+  if (lang === "en") return loanPrograms;
+  return loanPrograms.map((p) => {
+    const text = loanProgramsEs[p.slug];
+    if (!text) throw new Error(`loanPrograms.es.ts has no entry for "${p.slug}"`);
+    return { ...p, ...text };
+  });
+}
+
+export function getLoanProgram(slug: string, lang: Lang = "en") {
+  return getLoanPrograms(lang).find((p) => p.slug === slug);
 }
 
 export const loanCategories: Record<
@@ -480,32 +494,6 @@ export const loanCategories: Record<
 export const globalLoanDisclaimer =
   "All loans subject to credit approval, underwriting, and property appraisal. Rates, terms, and program availability vary by lender and state. Non-QM products are not government-insured and may carry different consumer protections. One Nine Homes does not originate loans in states where it is not licensed.";
 
-// FIXED: removed the "…{program.title.toLowerCase()} option" auto-generated
-// phrasing that the audit flagged as awkward ("conventional loans option",
-// "fha loans option", etc.). Step 2 now refers to "your loan program" generically.
-export function programSteps(program: LoanProgram) {
-  return [
-    {
-      step: 1,
-      title: "Talk with Ray",
-      description:
-        "A free consultation to understand your goals, budget, and timeline — online, over the phone, or by email.",
-    },
-    {
-      step: 2,
-      title: "Get your PreQual",
-      description:
-        "We help you determine what you can afford and match you to a loan program that fits your profile and goals.",
-    },
-    {
-      step: 3,
-      title: "Close with confidence",
-      description:
-        "We walk you through every detail — from application to closing.",
-    },
-  ];
-}
-
 // ============================================================
 // TESTIMONIALS
 // A quote appears only on the program it is verified to be about.
@@ -538,6 +526,8 @@ export const TESTIMONIAL_DISCLOSURE =
   "Testimonials reflect the experience of individual clients and are not a guarantee of future results. Your experience may differ.";
 
 /** Verified quotes for this program; empty when there are none. */
-export function programTestimonials(program: LoanProgram): Testimonial[] {
-  return testimonials.filter((t) => t.programs.includes(program.slug));
+export function programTestimonials(program: LoanProgram, lang: Lang = "en"): Testimonial[] {
+  const quotes = testimonials.filter((t) => t.programs.includes(program.slug));
+  if (lang === "en") return quotes;
+  return quotes.map((t) => ({ ...t, ...testimonialsEs[t.name] }));
 }

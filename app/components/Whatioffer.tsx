@@ -17,73 +17,28 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { localizePath, type Lang } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n";
+import { fill, rich } from "@/lib/i18n/rich";
 
 const AUTOPLAY_MS = 6000;
 
-const portfolioSlides = [
-  {
-    id: 1,
-    title: "Seamless Home Financing",
-    icon: Award,
-    description:
-      "With over 20 years of experience, Ray Corado and his team help you navigate the complex world of mortgage financing — from first-time homebuyers to seasoned real estate investors.",
-    details: [
-      "Expert guidance with your needs in mind",
-      "Competitive rates & favorable terms",
-      "Background in financial analysis & accounting",
-      "Free consultation — +1 (972) 608-3563",
-    ],
-    image: "/img/hero.png",
-    imageAlt: "Model house and keys on a table while two people shake hands",
-  },
-  {
-    id: 2,
-    title: "Loan Programs That Fit",
-    icon: Landmark,
-    description:
-      "We work with you every step of the way to find the best loan options — whether you're purchasing your first home or leveraging equity as an investor.",
-    details: [
-      "Conventional Loans — Freddie Mac, Fannie Mae",
-      "Government Loans — FHA & VA",
-      "Competitive rates — Fixed & ARM products",
-      "Clear timelines and regular updates",
-    ],
-    image: "/img/home.jpg",
-    imageAlt: "Modern white two-story homes with large windows",
-  },
-  {
-    id: 3,
-    title: "A Simple Purchase Process",
-    icon: KeyRound,
-    description:
-      "Buying a home should feel manageable. We guide you through a clear, organized process from first conversation to keys in hand.",
-    details: [
-      "01 — Get a PreQual Letter & know your budget",
-      "02 — Choose Your Home with your realtor or ours",
-      "03 — Make the Offer — we support your financing",
-      "04 — Close and get your keys",
-    ],
-    image: "/img/we.jpg",
-    imageAlt: "Smiling family of four sitting together on a sofa",
-  },
-  {
-    id: 4,
-    title: "Leverage the Equity in Your Home",
-    icon: HomeIcon,
-    description:
-      "Whether it's paying off debt or performing home improvements, leverage the equity in your home to achieve your goals — your next financial goal starts here.",
-    details: [
-      "Home Improvement — pool, kitchen, or bathroom",
-      "Studying Abroad — fund college or your master's",
-      "Travels & Vacation — get some well-deserved rest",
-      "Small Business, Baby & Adoption — grow your family",
-    ],
-    image: "/img/tes3.jpg",
-    imageAlt: "Bright open-plan office with desks and chairs",
-  },
+// Text: home.offer.slides in lib/i18n, same order
+const slideArt = [
+  { id: 1, icon: Award, image: "/img/hero.png" },
+  { id: 2, icon: Landmark, image: "/img/home.jpg" },
+  { id: 3, icon: KeyRound, image: "/img/we.jpg" },
+  { id: 4, icon: HomeIcon, image: "/img/tes3.jpg" },
 ];
 
-const WhatIOffer = () => {
+const WhatIOffer = ({
+  lang,
+  t,
+}: {
+  lang: Lang;
+  t: Dictionary["home"]["offer"];
+}) => {
+  const portfolioSlides = slideArt.map((art, i) => ({ ...art, ...t.slides[i] }));
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const total = portfolioSlides.length;
@@ -116,11 +71,12 @@ const WhatIOffer = () => {
           One Nine Homes
         </p>
         <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-          Restoring Hope in <span className="text-primary">Homeownership</span>
+          {rich(t.title, {
+            hl: (c) => <span className="text-primary">{c}</span>,
+          })}
         </h2>
         <p className="mt-3 text-muted-foreground max-w-2xl mx-auto">
-          Let us partner with you in purchasing your first home. We can work
-          with your existing realtor or recommend one.
+          {t.body}
         </p>
         <div className="w-24 h-1 bg-primary mx-auto mt-4 rounded-full" />
       </div>
@@ -128,8 +84,8 @@ const WhatIOffer = () => {
       {/* ── Carousel ── */}
       <div
         role="region"
-        aria-roledescription="carousel"
-        aria-label="What we offer"
+        aria-roledescription={t.carouselRole}
+        aria-label={t.carousel}
         tabIndex={0}
         onKeyDown={handleKeyDown}
         onMouseEnter={() => setIsPaused(true)}
@@ -150,8 +106,8 @@ const WhatIOffer = () => {
                 <div
                   key={slide.id}
                   role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${total}`}
+                  aria-roledescription={t.slideRole}
+                  aria-label={fill(t.slideOf, { n: index + 1, total })}
                   aria-hidden={!isActive}
                   className="w-full flex-shrink-0 p-4 md:p-6"
                 >
@@ -209,19 +165,19 @@ const WhatIOffer = () => {
           <button
             onClick={prevSlide}
             className="flex size-11 items-center justify-center rounded-full border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 text-muted-foreground"
-            aria-label="Previous slide"
+            aria-label={t.previous}
           >
             <ChevronLeft size={20} />
           </button>
 
-          <div className="flex gap-0" role="tablist" aria-label="Select slide">
+          <div className="flex gap-0" role="tablist" aria-label={t.select}>
             {portfolioSlides.map((slide, index) => (
               <button
                 key={slide.id}
                 onClick={() => goTo(index)}
                 role="tab"
                 aria-selected={currentSlide === index}
-                aria-label={`Go to slide ${index + 1}: ${slide.title}`}
+                aria-label={fill(t.goTo, { n: index + 1, title: slide.title })}
                 className="group flex h-11 min-w-11 items-center justify-center"
               >
                 <span
@@ -238,7 +194,7 @@ const WhatIOffer = () => {
           <button
             onClick={nextSlide}
             className="flex size-11 items-center justify-center rounded-full border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-300 text-muted-foreground"
-            aria-label="Next slide"
+            aria-label={t.next}
           >
             <ChevronRight size={20} />
           </button>
@@ -248,10 +204,10 @@ const WhatIOffer = () => {
       {/* ── Trust strip (from site process section) ── */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
         {[
-          { icon: Sparkles, label: "Competitive Rates" },
-          { icon: Clock, label: "Clear Timelines" },
-          { icon: Shield, label: "Secure Process" },
-          { icon: Phone, label: "Licensed in 11 States" },
+          { icon: Sparkles, label: t.trust[0] },
+          { icon: Clock, label: t.trust[1] },
+          { icon: Shield, label: t.trust[2] },
+          { icon: Phone, label: t.trust[3] },
         ].map(({ icon: Ico, label }) => (
           <div
             key={label}
@@ -266,14 +222,14 @@ const WhatIOffer = () => {
       {/* ── CTA ── */}
       <div className="text-center">
         <Link
-          href="/contact"
+          href={localizePath("/contact", lang)}
           className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 hover:scale-105 shadow-lg shadow-primary/25"
         >
-          Get Your Free Consultation
+          {t.cta}
           <ArrowRight size={18} />
         </Link>
         <p className="mt-3 text-xs text-muted-foreground">
-          Or call{" "}
+          {t.orCall}{" "}
           <a href="tel:+19726083563" className="inline-block py-2 text-primary font-medium">
             +1 (972) 608-3563
           </a>
@@ -283,4 +239,4 @@ const WhatIOffer = () => {
   );
 };
 
-export default WhatIOffer;
+export default WhatIOffer;

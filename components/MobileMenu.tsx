@@ -13,18 +13,25 @@ import {
   Phone,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { loanPrograms } from "@/app/data/loanPrograms";
-import { LOGO_ALT, siteConfig } from "@/lib/site";
+import { localizePath } from "@/lib/i18n/config";
+import { siteConfig } from "@/lib/site";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import type { NavProps } from "./Navbar";
 
 
 export function MobileMenu({
   open,
   onClose,
-}: {
+  lang,
+  t,
+  common,
+  programs,
+}: NavProps & {
   open: boolean;
   onClose: () => void;
 }) {
   const [loanOpen, setLoanOpen] = useState(false);
+  const to = (path: string) => localizePath(path, lang);
 
   // While open: Escape closes the menu and the page behind it doesn't scroll.
   useEffect(() => {
@@ -46,19 +53,19 @@ export function MobileMenu({
         className={`fixed inset-0 z-40 bg-foreground/30 backdrop-blur-sm transition-opacity lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <aside
-        aria-label="Mobile navigation"
+        aria-label={t.mobileNav}
         inert={!open}
         className={`fixed inset-y-0 left-0 z-50 flex w-[min(84vw,22rem)] flex-col overflow-y-auto bg-background p-6 shadow-2xl transition-transform duration-300 lg:hidden ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex items-center justify-between">
           <Link
-            href="/"
+            href={to("/")}
             onClick={onClose}
             className="flex items-center gap-3 text-sm font-bold tracking-widest"
           >
             <Image
               src="/img/3d.png"
-              alt={LOGO_ALT}
+              alt={common.logoAlt}
               width={2172}
               height={724}
               className="h-12 w-auto"
@@ -67,30 +74,34 @@ export function MobileMenu({
 
           <button
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t.closeMenu}
             className="flex size-11 items-center justify-center rounded-full border border-border"
           >
             <X className="size-5" />
           </button>
         </div>
 
-        <nav className="mt-12 flex flex-col gap-2 text-xl font-semibold">
+        <div className="mt-6">
+          <LanguageSwitcher lang={lang} label={common.language} tone="light" onSwitch={onClose} />
+        </div>
+
+        <nav className="mt-6 flex flex-col gap-2 text-xl font-semibold">
           <Link
-            href="/"
+            href={to("/")}
             onClick={onClose}
             className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <Home className="size-5" />
-            Home
+            {t.home}
           </Link>
 
           <Link
-            href="/about"
+            href={to("/about")}
             onClick={onClose}
             className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <Info className="size-5" />
-            About
+            {t.about}
           </Link>
 
           {/* Loan Programs — collapsible dropdown */}
@@ -103,7 +114,7 @@ export function MobileMenu({
             >
               <span className="flex items-center gap-3">
                 <Landmark className="size-5" />
-                Loan Programs
+                {t.loanPrograms}
               </span>
               <ChevronDown
                 className={`size-5 transition-transform ${loanOpen ? "rotate-180" : ""}`}
@@ -120,10 +131,10 @@ export function MobileMenu({
             >
               <div className="min-h-0">
                 <div className="ml-4 mt-2 flex flex-col gap-1 border-l border-border pl-4">
-                  {loanPrograms.map((program) => (
+                  {programs.map((program) => (
                     <Link
                       key={program.slug}
-                      href={`/loan-programs/${program.slug}`}
+                      href={to(`/loan-programs/${program.slug}`)}
                       onClick={onClose}
                       className="group flex items-center justify-between rounded-lg py-2.5 text-base font-medium text-muted-foreground hover:text-foreground"
                     >
@@ -137,21 +148,21 @@ export function MobileMenu({
           </div>
 
           <Link
-            href="/privacy-policy"
+            href={to("/privacy-policy")}
             onClick={onClose}
             className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <ShieldCheck className="size-5" />
-            Privacy Policy
+            {common.privacyPolicy}
           </Link>
 
           <Link
-            href="/contact"
+            href={to("/contact")}
             onClick={onClose}
             className="flex items-center gap-3 rounded-xl px-2 py-3 hover:bg-muted"
           >
             <Phone className="size-5" />
-            Contact
+            {t.contact}
           </Link>
 
           <a
@@ -161,13 +172,13 @@ export function MobileMenu({
             onClick={onClose}
             className="mt-6 rounded-full bg-primary px-4 py-3.5 text-center text-base text-primary-foreground"
           >
-            Apply Now
+            {common.applyNow}
           </a>
           <a
             href={siteConfig.phoneHref}
             className="flex items-center justify-center gap-2 rounded-full border border-border px-4 py-3.5 text-center text-base"
           >
-            <Phone className="size-5" /> Call {siteConfig.phone}
+            <Phone className="size-5" /> {common.call} {siteConfig.phone}
           </a>
         </nav>
       </aside>

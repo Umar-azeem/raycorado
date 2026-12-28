@@ -1,6 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { localizePath, type Lang } from "@/lib/i18n/config";
+import { keptState, useKeepState } from "@/lib/i18n/carryOver";
+import type { Dictionary } from "@/lib/i18n";
+import { fill } from "@/lib/i18n/rich";
 import { BarChart3, Check, ArrowRight } from "lucide-react";
 
 // ---------- math helpers ----------
@@ -50,7 +54,7 @@ const fmt = (n: number) =>
 
 // ---------- chart subcomponents ----------
 
-function AmortChart({ schedule }: { schedule: YearPoint[] }) {
+function AmortChart({ schedule, yearShort }: { schedule: YearPoint[]; yearShort: string }) {
   const W = 400, H = 150, padL = 4, padR = 4, padT = 10, padB = 20;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
@@ -85,14 +89,14 @@ function AmortChart({ schedule }: { schedule: YearPoint[] }) {
           fontSize={9}
           textAnchor={i === 0 ? "start" : i === n - 1 ? "end" : "middle"}
         >
-          {`Yr ${schedule[i].year}`}
+          {fill(yearShort, { n: schedule[i].year })}
         </text>
       ))}
     </svg>
   );
 }
 
-function CostDoughnut({ principal, totalInterest }: { principal: number; totalInterest: number }) {
+function CostDoughnut({ principal, totalInterest, label }: { principal: number; totalInterest: number; label: string }) {
   const cx = 70, cy = 70, r = 54, sw = 16;
   const circumference = 2 * Math.PI * r;
   const total = principal + totalInterest;
@@ -126,7 +130,7 @@ function CostDoughnut({ principal, totalInterest }: { principal: number; totalIn
         {total > 0 ? `${Math.round(principalPct * 100)}%` : "—"}
       </text>
       <text x={cx} y={cy + 12} fill="#93a3c4" fontSize={8} textAnchor="middle">
-        principal
+        {label}
       </text>
     </svg>
   );
@@ -134,13 +138,20 @@ function CostDoughnut({ principal, totalInterest }: { principal: number; totalIn
 
 // ---------- main component ----------
 
-export default function MortgageCalculator() {
-  const [price, setPrice] = useState(425000);
-  const [down, setDown] = useState(85000);
-  const [rate, setRate] = useState(6.5);
-  const [rateInput, setRateInput] = useState("6.5");
-  const [years, setYears] = useState(30);
-  const [veteran, setVeteran] = useState(false);
+type Inputs = { price: number; down: number; rate: number; years: number; veteran: boolean };
+
+export default function MortgageCalculator({ lang, t }: { lang: Lang; t: Dictionary["calculator"] }) {
+  // The visitor's own numbers when they have just switched language
+  const [start] = useState<Inputs>(
+    () => keptState<Inputs>("calculator") ?? { price: 425000, down: 85000, rate: 6.5, years: 30, veteran: false },
+  );
+  const [price, setPrice] = useState(start.price);
+  const [down, setDown] = useState(start.down);
+  const [rate, setRate] = useState(start.rate);
+  const [rateInput, setRateInput] = useState(String(start.rate));
+  const [years, setYears] = useState(start.years);
+  const [veteran, setVeteran] = useState(start.veteran);
+  useKeepState("calculator", () => ({ price, down, rate, years, veteran }) satisfies Inputs);
 
   const clampedDown = Math.min(down, price);
   const principal = Math.max(price - clampedDown, 0);
@@ -162,10 +173,10 @@ export default function MortgageCalculator() {
         <div className="flex justify-between items-start gap-4 mb-1.5">
           <div>
             <span className="inline-block text-[11.5px] tracking-[0.14em] uppercase font-semibold text-[#085e6b] bg-[#e3f3f4] px-2.5 py-1 rounded-full mb-3">
-              Quick estimate
+              {t.badge}
             </span>
             <h3 className="font-serif font-medium text-[27px] leading-tight text-[#013BB6]">
-              See your monthly picture.
+              {t.title}
             </h3>
           </div>
           <div className="w-11 h-11 rounded-xl bg-[#013BB6ee] text-white flex items-center justify-center shrink-0">
@@ -174,13 +185,12 @@ export default function MortgageCalculator() {
         </div>
 
         <p className="text-[#6b7690] text-sm leading-relaxed mt-2.5 mb-7">
-          Adjust the numbers to explore an estimated principal and interest payment, plus how your balance and
-          equity build over time.
+          {t.intro}
         </p>
 
         <label className="block text-[13px] font-semibold text-[#013BB6] mb-4.5">
           <div className="flex justify-between mb-2.5">
-            <span>Home price</span>
+            <span>{t.homePrice}</span>
             <output className="font-mono font-semibold text-[#013BB6]">{fmt(price)}</output>
           </div>
           <input
@@ -196,7 +206,7 @@ export default function MortgageCalculator() {
 
         <label className="block text-[13px] font-semibold text-[#013BB6] mb-5">
           <div className="flex justify-between mb-2.5">
-            <span>Down payment</span>
+            <span>{t.downPayment}</span>
             <output className="font-mono font-semibold text-[#013BB6]">{fmt(clampedDown)}</output>
           </div>
           <input
@@ -212,9 +222,9 @@ export default function MortgageCalculator() {
 
         <div className="grid grid-cols-2 gap-4 mb-1.5">
           <label className="block text-[13px] font-semibold text-[#013BB6]">
-            Interest rate (%)
+            {t.interestRate}
             <span className="block text-[11px] font-normal text-[#6b7690]">
-              Sample rate, not an offer
+              {t.sampleRate}
             </span>
             <input
               type="number"
@@ -235,16 +245,16 @@ export default function MortgageCalculator() {
             />
           </label>
           <label className="block text-[13px] font-semibold text-[#013BB6]">
-            Loan term
+            {t.loanTerm}
             <span className="block text-[11px] font-normal text-[#6b7690]">&nbsp;</span>
             <select
               value={years}
               onChange={(e) => setYears(+e.target.value)}
               className="w-full mt-2 px-3 py-2.5 rounded-[10px] border border-[#e2e7f1] bg-[#f5f7fb] font-medium text-sm text-[#14213d] focus:outline-none focus:ring-2 focus:ring-[#0b7c8c] focus:bg-white"
             >
-              <option value={30}>30 years</option>
-              <option value={20}>20 years</option>
-              <option value={15}>15 years</option>
+              <option value={30}>{fill(t.years, { n: 30 })}</option>
+              <option value={20}>{fill(t.years, { n: 20 })}</option>
+              <option value={15}>{fill(t.years, { n: 15 })}</option>
             </select>
           </label>
         </div>
@@ -253,15 +263,15 @@ export default function MortgageCalculator() {
           aria-live="polite"
           className={`text-[11.5px] ${rateInvalid ? "font-semibold text-red-700" : "text-[#6b7690]"}`}
         >
-          Enter a rate between {RATE_MIN}% and {RATE_MAX}%.
-          {rateInvalid && ` The estimate is still using ${rate}%.`}
+          {fill(t.rateHelp, { min: RATE_MIN, max: RATE_MAX })}
+          {rateInvalid && ` ${fill(t.rateInvalid, { rate })}`}
         </p>
 
         <button
           type="button"
           aria-pressed={veteran}
           onClick={() => setVeteran((v) => !v)}
-          className={`w-full flex items-center gap-2.5 mt-4.5 px-3.5 py-3 rounded-xl border text-[13.5px] font-semibold transition-colors ${
+          className={`w-full flex items-center gap-2.5 text-left mt-4.5 px-3.5 py-3 rounded-xl border text-[13.5px] font-semibold transition-colors ${
             veteran
               ? "border-[#b8902e] bg-[#faf3e2] text-[#6b501c]"
               : "border-[#e2e7f1] bg-[#f5f7fb] text-[#14213d]"
@@ -274,23 +284,19 @@ export default function MortgageCalculator() {
           >
             {veteran && <Check size={14} />}
           </span>
-          I&apos;m a veteran or service member
+          {t.veteran}
         </button>
 
         {veteran && (
           <p className="text-[12.5px] text-[#6b7690] leading-relaxed mt-2.5 pl-0.5">
-            VA loans typically allow 0% down and have no monthly mortgage insurance, so this estimate removes it.
-            The one-time VA funding fee is not included.
-            {principal > 0 && (
-              <>
-                {" "}
-                Estimated fee at this down payment:{" "}
-                {vaFee.first === vaFee.later
-                  ? `${fmt((principal * vaFee.first) / 100)} (${vaFee.first}% of the loan)`
-                  : `${fmt((principal * vaFee.first) / 100)} (${vaFee.first}%) for first use, or ${fmt((principal * vaFee.later) / 100)} (${vaFee.later}%) after first use`}
-                . Some veterans are exempt.
-              </>
-            )}
+            {t.vaNote}
+            {principal > 0 &&
+              ` ${fill(vaFee.first === vaFee.later ? t.vaFeeSame : t.vaFeeSplit, {
+                fee: fmt((principal * vaFee.first) / 100),
+                pct: vaFee.first,
+                fee2: fmt((principal * vaFee.later) / 100),
+                pct2: vaFee.later,
+              })}`}
           </p>
         )}
       </div>
@@ -298,74 +304,72 @@ export default function MortgageCalculator() {
       {/* ---- right: results ---- */}
       <div className="p-9 md:p-10 bg-gradient-to-b from-[#013BB6] to-[#5c85df] text-white flex flex-col">
         <span className="inline-block w-fit text-[11.5px] tracking-[0.14em] uppercase font-semibold text-[#bfe6ea] bg-white/10 px-2.5 py-1 rounded-full mb-1.5">
-          Estimated monthly payment
+          {t.estimatedPayment}
         </span>
         <strong className="font-mono text-[42px] font-semibold tracking-tight mt-1.5 mb-1">
           {fmt(monthly + pmiMonthly)}
         </strong>
         <span className="text-[12.5px] text-[#93a3c4] mb-5.5">
-          {pmiApplies ? "Principal, interest & estimated PMI" : "Principal & interest, before taxes and insurance"}
+          {pmiApplies ? t.withPmi : t.withoutPmi}
         </span>
 
         <div className="flex flex-col gap-2.5 py-4 border-t border-b border-white/10 text-[13px] mb-5.5">
           <span className="flex justify-between text-[#b7c2dc]">
-            Principal &amp; interest <b className="font-mono font-medium text-white">{fmt(monthly)}</b>
+            {t.principalInterest} <b className="font-mono font-medium text-white">{fmt(monthly)}</b>
           </span>
           <span className={`flex justify-between text-[#b7c2dc] ${pmiApplies ? "" : "opacity-40"}`}>
-            Est. PMI <b className="font-mono font-medium text-[#ffd479]">{fmt(pmiMonthly)}</b>
+            {t.estPmi} <b className="font-mono font-medium text-[#ffd479]">{fmt(pmiMonthly)}</b>
           </span>
           <span className="flex justify-between text-[#b7c2dc]">
-            Loan amount <b className="font-mono font-medium text-white">{fmt(principal)}</b>
+            {t.loanAmount} <b className="font-mono font-medium text-white">{fmt(principal)}</b>
           </span>
           <span className="flex justify-between text-[#b7c2dc]">
-            Down payment <b className="font-mono font-medium text-white">{fmt(clampedDown)}</b>
+            {t.downPayment} <b className="font-mono font-medium text-white">{fmt(clampedDown)}</b>
           </span>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 pb-2 mb-4.5">
           <h4 className="text-[11.5px] uppercase tracking-wider font-semibold text-[#93a3c4] mb-2.5">
-            Balance vs. total interest over time
+            {t.balanceTitle}
           </h4>
-          <AmortChart schedule={schedule} />
+          <AmortChart schedule={schedule} yearShort={t.yearShort} />
           <div className="flex gap-4 mt-2.5 text-xs text-[#b7c2dc]">
             <span className="flex items-center gap-1.5">
-              <i className="w-2 h-2 rounded-full bg-[#3fd1c9] inline-block" /> Remaining balance
+              <i className="w-2 h-2 rounded-full bg-[#3fd1c9] inline-block" /> {t.remainingBalance}
             </span>
             <span className="flex items-center gap-1.5">
-              <i className="w-2 h-2 rounded-full bg-[#f0b84f] inline-block" /> Cumulative interest
+              <i className="w-2 h-2 rounded-full bg-[#f0b84f] inline-block" /> {t.cumulativeInterest}
             </span>
           </div>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-2xl p-4 pb-2 mb-4.5">
           <h4 className="text-[11.5px] uppercase tracking-wider font-semibold text-[#93a3c4] mb-2.5">
-            What you&apos;ll actually pay, over the life of the loan
+            {t.lifetimeTitle}
           </h4>
           <div className="flex justify-center">
-            <CostDoughnut principal={principal} totalInterest={totalInterest} />
+            <CostDoughnut principal={principal} totalInterest={totalInterest} label={t.principalLower} />
           </div>
           <div className="flex gap-4 mt-2.5 text-xs text-[#b7c2dc]">
             <span className="flex items-center gap-1.5">
-              <i className="w-2 h-2 rounded-full bg-[#3fd1c9] inline-block" /> Principal
+              <i className="w-2 h-2 rounded-full bg-[#3fd1c9] inline-block" /> {t.principal}
             </span>
             <span className="flex items-center gap-1.5">
-              <i className="w-2 h-2 rounded-full bg-[#f0b84f] inline-block" /> Total interest
+              <i className="w-2 h-2 rounded-full bg-[#f0b84f] inline-block" /> {t.totalInterest}
             </span>
           </div>
         </div>
 
         <a
-          href="/contact"
+          href={localizePath("/contact", lang)}
           className="mt-auto flex items-center justify-center gap-2 bg-[#013BB6] hover:bg-[#2160e7] transition-colors text-white font-semibold text-[14.5px] px-4.5 py-3.5 rounded-xl"
         >
-          Get a personalized quote <ArrowRight size={17} />
+          {t.cta} <ArrowRight size={17} />
         </a>
         <small className="block text-center text-white text-[11px] leading-relaxed mt-3.5">
-          Estimates are for illustration only and do not include property taxes, homeowners insurance, HOA fees, or
-          the VA funding fee. Rates shown are examples, not an offer of credit, and may change or not be available at
-          commitment or closing. All loans subject to credit approval.
+          {t.disclaimer}
         </small>
       </div>
     </div>
   );
-}
+}

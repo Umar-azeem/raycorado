@@ -1,51 +1,43 @@
 "use client";
 
 import Image from "next/image";
+import type { Dictionary } from "@/lib/i18n";
 import { Layers, LineChart, WandSparkles } from "lucide-react";
 
-const items = [
+// Text: home.whatWeDo.items in lib/i18n, same order
+const art = [
   {
     icon: Layers,
     // Not ani.png: that artwork has "Low rates / Fast approval" drawn into it.
     image: "/img/tab1.png",
-    imageAlt: "Laptop showing charts on a conference table at night",
-    title: "Tailored Loan Structuring",
-    description:
-      "We break down complex mortgage products into simple, side-by-side options so you can compare terms with confidence.",
   },
   {
     icon: LineChart,
     image: "/img/mb.png",
-    imageAlt: "Two people reviewing mortgage papers beside a model house and calculator",
-    title: "Market-Driven Guidance",
-    description:
-      "Our advisors track rate trends and lending shifts daily, translating them into timing advice that actually helps you.",
   },
   {
     icon: WandSparkles,
     image: "/img/hroban.png",
-    imageAlt: "Handshake between a model house and a signed contract",
-    title: "Streamlined Approvals",
-    description:
-      "From pre-qualification to closing, we simplify the paperwork and keep your application moving without the runaround.",
   },
 ];
 
-function WhatWeDo() {
+function WhatWeDo({ t }: { t: Dictionary["home"]["whatWeDo"] }) {
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
       <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
         <div>
           <p className="font-mono text-xs uppercase tracking-[.25em] text-primary">
-            What we do
+            {t.eyebrow}
           </p>
           <h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Clarity for the complicated.
+            {t.title}
           </h2>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-3">
-          {items.map(({ icon: Icon, image, imageAlt, title, description }, i) => (
+          {t.items.map(({ imageAlt, title, description }, i) => {
+            const { icon: Icon, image } = art[i];
+            return (
             <div
               key={title}
               className="group animate-fade-in-up border-t border-border pt-5 transition-all duration-500 ease-out hover:border-primary"
@@ -72,7 +64,8 @@ function WhatWeDo() {
                 {description}
               </p>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

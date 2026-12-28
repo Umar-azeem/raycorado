@@ -1,5 +1,8 @@
+import { LANGS, localizePath, type Lang } from "./i18n/config";
+
 // Single source of truth for brand, contact and licensing facts.
-// Change a value here and it updates on every page.
+// Change a value here and it updates on every page. Sentences also have a
+// Spanish version in lib/i18n/es.ts (common): update both.
 
 // Final production domain. Set NEXT_PUBLIC_SITE_URL in Vercel when the real
 // domain (e.g. https://raycorado.com) goes live; canonicals, sitemap,
@@ -69,36 +72,54 @@ export const licensedStatesText = siteConfig.licensedStates.join(", ");
 export const RATE_DISCLAIMER =
   "Rates and payments shown are examples only, are not an offer of credit, and may change or not be available at commitment or closing. All loans subject to credit approval, underwriting and program availability.";
 
-/** Per-page metadata: title, description, canonical and Open Graph. */
+const ogLocale: Record<Lang, string> = { en: "en_US", es: "es_US" };
+
+/** hreflang links: the same page in every language. */
+export function languageAlternates(path: string) {
+  return {
+    en: localizePath(path, "en"),
+    es: localizePath(path, "es"),
+    "x-default": localizePath(path, "en"),
+  };
+}
+
+/** Per-page metadata: title, description, canonical, hreflang and Open Graph. */
 export function pageMeta({
+  lang,
+  ogAlt,
   title,
   description,
   path,
   absoluteTitle = false,
 }: {
+  lang: Lang;
+  ogAlt: string;
   title: string;
   description: string;
+  /** The English path, e.g. "/about" */
   path: string;
   absoluteTitle?: boolean;
 }) {
+  const url = localizePath(path, lang);
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url, languages: languageAlternates(path) },
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
+      url,
       siteName: siteConfig.name,
       type: "website" as const,
-      locale: "en_US",
+      locale: ogLocale[lang],
+      alternateLocale: LANGS.filter((l) => l !== lang).map((l) => ogLocale[l]),
       images: [
         {
           url: siteConfig.ogImage,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} – Ray Corado, Mortgage Advisor`,
+          alt: ogAlt,
         },
       ],
     },

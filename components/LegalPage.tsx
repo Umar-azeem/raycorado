@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { localizePath, type Dictionary, type Lang } from "@/lib/i18n";
 
 export function LegalPage({
-  eyebrow,
+  lang,
+  t,
   title,
   updated,
   children,
 }: {
-  eyebrow: string;
+  lang: Lang;
+  t: Dictionary;
   title: string;
   updated?: string;
   children: React.ReactNode;
@@ -17,13 +20,13 @@ export function LegalPage({
       <section className="bg-gradient-to-r from-[#033DB7] to-[#447df8] py-14 lg:py-20">
         <div className="mx-auto max-w-4xl px-5 text-center lg:px-8">
           <p className="font-mono text-xs uppercase tracking-[.25em] text-white/80">
-            {eyebrow}
+            {t.legal.eyebrow}
           </p>
           <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
             {title}
           </h1>
           {updated && (
-            <p className="mt-3 text-sm text-white/70">Last updated: {updated}</p>
+            <p className="mt-3 text-sm text-white/70">{t.common.lastUpdated} {updated}</p>
           )}
         </div>
       </section>
@@ -33,10 +36,10 @@ export function LegalPage({
         </div>
         <div className="mt-10 text-center">
           <Link
-            href="/contact"
+            href={localizePath("/contact", lang)}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:brightness-110"
           >
-            Questions? Contact us <ArrowUpRight className="size-4" />
+            {t.legal.questions} <ArrowUpRight className="size-4" />
           </Link>
         </div>
       </section>

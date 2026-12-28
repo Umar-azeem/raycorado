@@ -1,47 +1,55 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { loanPrograms } from "@/app/data/loanPrograms";
 import {
-  LOGO_ALT,
-  RATE_DISCLAIMER,
   licensedStatesText,
   siteConfig,
 } from "@/lib/site";
+import { localizePath, type Dictionary, type Lang } from "@/lib/i18n";
+import { rich } from "@/lib/i18n/rich";
 import { SocialLinks } from "./SocialLinks";
-
-const quickLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/loan-programs", label: "Loan Programs" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy-policy", label: "Privacy Policy" },
-  { href: "/terms-of-use", label: "Terms of Use" },
-  { href: "/disclosures", label: "Disclosures & Texas Notice" },
-];
 
 const linkCls =
   "inline-flex min-h-8 items-center py-1.5 text-[#C9DAFF] underline-offset-4 hover:text-white hover:underline";
 
-export function Footer() {
+export function Footer({
+  lang,
+  t,
+  programs,
+}: {
+  lang: Lang;
+  t: Dictionary;
+  programs: { slug: string; title: string }[];
+}) {
+  const to = (path: string) => localizePath(path, lang);
+  const quickLinks = [
+    { href: to("/"), label: t.nav.home },
+    { href: to("/about"), label: t.nav.about },
+    { href: to("/loan-programs"), label: t.nav.loanPrograms },
+    { href: to("/contact"), label: t.nav.contact },
+    { href: to("/privacy-policy"), label: t.common.privacyPolicy },
+    { href: to("/terms-of-use"), label: t.common.termsOfUse },
+    { href: to("/disclosures"), label: t.footer.disclosures },
+  ];
+
   return (
     <footer className="bg-[#0A1F44] text-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.3fr_.8fr_1.4fr_1fr] lg:px-8">
         <div>
           <Link
-            href="/"
+            href={to("/")}
             className="inline-block rounded-xl bg-white px-4 py-3"
           >
             <Image
               src="/img/3d.png"
-              alt={LOGO_ALT}
+              alt={t.common.logoAlt}
               width={2172}
               height={724}
               className="h-16 w-auto"
             />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-[#C9DAFF]">
-            {siteConfig.tagline}
+            {t.common.tagline}
           </p>
           <div className="mt-6 flex flex-col gap-2 text-sm">
             <a href={siteConfig.phoneHref} className="flex min-h-8 items-center gap-2 text-[#C9DAFF] hover:text-white">
@@ -63,7 +71,7 @@ export function Footer() {
 
         <nav aria-labelledby="footer-quick-links">
           <h2 id="footer-quick-links" className="mb-4 text-sm font-semibold">
-            Quick Links
+            {t.footer.quickLinks}
           </h2>
           <ul className="flex flex-col gap-1 text-sm">
             {quickLinks.map((l) => (
@@ -80,7 +88,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className={linkCls}
               >
-                Apply Now
+                {t.common.applyNow}
               </a>
             </li>
           </ul>
@@ -88,12 +96,12 @@ export function Footer() {
 
         <nav aria-labelledby="footer-loan-programs">
           <h2 id="footer-loan-programs" className="mb-4 text-sm font-semibold">
-            Loan Programs
+            {t.meta.loanPrograms.title}
           </h2>
           <ul className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-            {loanPrograms.map((p) => (
+            {programs.map((p) => (
               <li key={p.slug}>
-                <Link href={`/loan-programs/${p.slug}`} className={linkCls}>
+                <Link href={to(`/loan-programs/${p.slug}`)} className={linkCls}>
                   {p.title}
                 </Link>
               </li>
@@ -102,7 +110,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="mb-4 text-sm font-semibold">Connect with us</h2>
+          <h2 className="mb-4 text-sm font-semibold">{t.footer.connect}</h2>
           <SocialLinks tone="dark" />
         </div>
       </div>
@@ -112,15 +120,15 @@ export function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-5 px-5 py-8 sm:flex-row sm:items-center lg:px-8">
           <Image
             src={siteConfig.award.image}
-            alt={siteConfig.award.alt}
+            alt={t.common.award.alt}
             width={59}
             height={96}
             className="h-24 w-auto shrink-0 bg-white"
           />
           <div className="text-sm">
-            <p className="font-semibold">{siteConfig.award.footer}</p>
+            <p className="font-semibold">{t.common.award.footer}</p>
             <p className="mt-1 text-xs text-[#C9DAFF]">
-              {siteConfig.award.footnote}
+              {t.common.award.footnote}
             </p>
           </div>
         </div>
@@ -130,42 +138,45 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div className="mx-auto max-w-7xl space-y-3 px-5 py-8 text-xs leading-relaxed text-[#C9DAFF] lg:px-8">
           <p className="font-semibold text-white">
-            {siteConfig.loanOfficer}, NMLS #{siteConfig.nmls}. Licensed in{" "}
+            {siteConfig.loanOfficer}, NMLS #{siteConfig.nmls}. {t.common.licensedIn}{" "}
             {licensedStatesText}.
           </p>
           <p>
-            {siteConfig.legalName}, powered by {siteConfig.companyName}, NMLS #
+            {siteConfig.legalName}, {t.footer.poweredBy} {siteConfig.companyName}, NMLS #
             {siteConfig.companyNmls}. {siteConfig.address.street},{" "}
             {siteConfig.address.cityStateZip}.
           </p>
           <p>
-            Verify licensing at{" "}
-            <a
-              href={siteConfig.nmlsConsumerAccessUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block py-1.5 text-white underline"
-            >
-              NMLS Consumer Access (nmlsconsumeraccess.org)
-            </a>
-            . Texas consumers: see our{" "}
-            <Link href="/disclosures" className="inline-block py-1.5 text-white underline">
-              Texas complaint and recovery fund notice
-            </Link>
-            .
+            {rich(t.footer.verify, {
+              nmls: (c) => (
+                <a
+                  href={siteConfig.nmlsConsumerAccessUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-1.5 text-white underline"
+                >
+                  {c}
+                </a>
+              ),
+              texas: (c) => (
+                <Link href={to("/disclosures")} className="inline-block py-1.5 text-white underline">
+                  {c}
+                </Link>
+              ),
+            })}
           </p>
-          <p>{RATE_DISCLAIMER}</p>
+          <p>{t.common.rateDisclaimer}</p>
           <p className="flex items-center gap-3 pt-1">
             {/* HUD's own artwork (hud.gov/contactus/hudgraphics); don't recolor or crop */}
             <Image
               src="/img/equal-housing-opportunity.png"
-              alt="Equal Housing Opportunity logo"
+              alt={t.footer.equalHousingAlt}
               width={492}
               height={525}
               className="h-20 w-auto shrink-0 bg-white p-1"
             />
             <span className="font-semibold text-white">
-              Equal Housing Opportunity
+              {t.common.equalHousing}
             </span>
           </p>
         </div>
@@ -174,15 +185,14 @@ export function Footer() {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-[#C9DAFF] sm:flex-row sm:justify-between lg:px-8">
           <span>
-            © {new Date().getFullYear()} {siteConfig.legalName}. All rights
-            reserved.
+            © {new Date().getFullYear()} {siteConfig.legalName}. {t.footer.rights}
           </span>
           <span className="flex gap-4">
-            <Link href="/privacy-policy" className="inline-flex min-h-8 items-center hover:text-white">
-              Privacy Policy
+            <Link href={to("/privacy-policy")} className="inline-flex min-h-8 items-center hover:text-white">
+              {t.common.privacyPolicy}
             </Link>
-            <Link href="/terms-of-use" className="inline-flex min-h-8 items-center hover:text-white">
-              Terms of Use
+            <Link href={to("/terms-of-use")} className="inline-flex min-h-8 items-center hover:text-white">
+              {t.common.termsOfUse}
             </Link>
           </span>
         </div>

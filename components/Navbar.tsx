@@ -12,35 +12,46 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { loanPrograms } from "@/app/data/loanPrograms";
+import { localizePath, stripLang, type Lang } from "@/lib/i18n/config";
+import type { Dictionary } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 
-import { LOGO_ALT } from "@/lib/site";
+export type NavProps = {
+  lang: Lang;
+  t: Dictionary["nav"];
+  common: Dictionary["common"];
+  programs: { slug: string; title: string }[];
+};
 
-function AwardBar() {
+function AwardBar({ lang, common }: Pick<NavProps, "lang" | "common">) {
   return (
     <div className="bg-[#0A1F44] text-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 px-4 py-1.5 sm:justify-start lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-1.5 lg:px-8">
         <Image
           src={siteConfig.award.image}
-          alt={siteConfig.award.alt}
+          alt={common.award.alt}
           width={34}
           height={56}
           className="h-10 w-auto shrink-0 sm:h-14"
           priority
         />
-        <p className="truncate text-xs font-semibold tracking-wide sm:text-sm">
-          <span className="sm:hidden">D Magazine Best Mortgage Professional 2026</span>
-          <span className="hidden sm:inline">{siteConfig.award.bar}</span>
+        <p className="min-w-0 text-xs font-semibold leading-tight tracking-wide sm:truncate sm:text-sm">
+          <span className="sm:hidden">{common.award.barShort}</span>
+          <span className="hidden sm:inline">{common.award.bar}</span>
         </p>
+        <div className="ml-auto">
+          <LanguageSwitcher lang={lang} label={common.language} />
+        </div>
       </div>
     </div>
   );
 }
 
-export function Navbar() {
-  const pathname = usePathname();
+export function Navbar({ lang, t, common, programs }: NavProps) {
+  const pathname = stripLang(usePathname());
+  const to = (path: string) => localizePath(path, lang);
   const [open, setOpen] = useState(false);
   const [loanDrop, setLoanDrop] = useState(false);
   const active = (path: string) =>
@@ -51,12 +62,12 @@ export function Navbar() {
   return (
     <>
       <header className="sticky inset-x-0 top-0 z-30 border-b border-border/60 bg-background/90 backdrop-blur-xl">
-        <AwardBar />
+        <AwardBar lang={lang} common={common} />
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:h-24 lg:px-8">
-          <Link href="/" className="flex shrink-0 items-center">
+          <Link href={to("/")} className="flex shrink-0 items-center">
             <Image
               src="/img/3d.png"
-              alt={LOGO_ALT}
+              alt={common.logoAlt}
               width={2172}
               height={724}
               priority
@@ -66,19 +77,19 @@ export function Navbar() {
 
           <nav className="hidden items-center gap-6 text-sm lg:flex">
             <Link
-              href="/"
+              href={to("/")}
               className={`flex items-center gap-1.5 py-2 ${active("/")}`}
             >
               <Home className="size-4" />
-              Home
+              {t.home}
             </Link>
 
             <Link
-              href="/about"
+              href={to("/about")}
               className={`flex items-center gap-1.5 py-2 ${active("/about")}`}
             >
               <Info className="size-4" />
-              About
+              {t.about}
             </Link>
 
             <div
@@ -100,7 +111,7 @@ export function Navbar() {
                 }`}
               >
                 <Landmark className="size-4" />
-                Loan Programs
+                {t.loanPrograms}
                 <ChevronDown
                   className={`size-4 transition-transform ${loanDrop ? "rotate-180" : ""}`}
                 />
@@ -116,13 +127,13 @@ export function Navbar() {
               >
                 <div className="rounded-2xl border border-border bg-card p-2 shadow-xl">
                   <p className="px-3 py-2 text-xs uppercase tracking-widest text-muted-foreground">
-                    Mortgage options
+                    {t.mortgageOptions}
                   </p>
                   <div className="grid grid-cols-2">
-                    {loanPrograms.map((program) => (
+                    {programs.map((program) => (
                       <Link
                         key={program.slug}
-                        href={`/loan-programs/${program.slug}`}
+                        href={to(`/loan-programs/${program.slug}`)}
                         onClick={() => setLoanDrop(false)}
                         className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm hover:bg-muted"
                       >
@@ -132,21 +143,21 @@ export function Navbar() {
                     ))}
                   </div>
                   <Link
-                    href="/loan-programs"
+                    href={to("/loan-programs")}
                     onClick={() => setLoanDrop(false)}
                     className="mt-1 block rounded-xl px-3 py-2.5 text-sm font-semibold text-primary hover:bg-muted"
                   >
-                    View all loan programs →
+                    {t.viewAll}
                   </Link>
                 </div>
               </div>
             </div>
 
             <Link
-              href="/contact"
+              href={to("/contact")}
               className={`flex items-center gap-1.5 py-2 ${active("/contact")}`}
             >
-              Contact
+              {t.contact}
             </Link>
 
             <a
@@ -163,21 +174,21 @@ export function Navbar() {
               href={siteConfig.applyUrl}
               className="rounded-full bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition hover:brightness-110"
             >
-              Apply Now
+              {common.applyNow}
             </a>
           </nav>
 
           <div className="flex items-center gap-2 lg:hidden">
             <a
               href={siteConfig.phoneHref}
-              aria-label={`Call ${siteConfig.phone}`}
+              aria-label={`${common.call} ${siteConfig.phone}`}
               className="flex size-11 items-center justify-center rounded-full border border-border"
             >
               <Phone className="size-5" />
             </a>
             <button
               onClick={() => setOpen(true)}
-              aria-label="Open menu"
+              aria-label={t.openMenu}
               className="flex size-11 items-center justify-center rounded-full border border-border"
             >
               <Menu className="size-5" />
@@ -185,7 +196,14 @@ export function Navbar() {
           </div>
         </div>
       </header>
-      <MobileMenu open={open} onClose={() => setOpen(false)} />
+      <MobileMenu
+        open={open}
+        onClose={() => setOpen(false)}
+        lang={lang}
+        t={t}
+        common={common}
+        programs={programs}
+      />
     </>
   );
 }
